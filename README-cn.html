@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>README-cn</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<h1 id="snum-v20-纯数字简谱语言规范">SNum v2.0 纯数字简谱语言规范</h1>
+<p><a href="README.html">English</a> | 简体中文 | <a
+href="SNum-使用说明书.html#导出-midi">使用说明与 MIDI 导出</a></p>
+<h2 id="1-从-1-2-3-开始">1. 从 <code>1 2 3</code> 开始</h2>
+<pre class="text"><code>1 2 3</code></pre>
+<p>这就是 do、re、mi。打开主项目的<a
+href="SNum-使用说明书.html#启动播放器">交互播放器</a>，输入这一行，按回车，就能听到三个依次升高的音。每个音占一拍，音与音之间用空格隔开。多加空格不会让音变长。</p>
+<p>SNum 用固定唱名记谱。默认音区从钢琴的中央 C 开始：</p>
+<table>
+<thead>
+<tr>
+<th>简谱</th>
+<th><code>1</code></th>
+<th><code>2</code></th>
+<th><code>3</code></th>
+<th><code>4</code></th>
+<th><code>5</code></th>
+<th><code>6</code></th>
+<th><code>7</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>唱名</td>
+<td>do</td>
+<td>re</td>
+<td>mi</td>
+<td>fa</td>
+<td>sol</td>
+<td>la</td>
+<td>si</td>
+</tr>
+<tr>
+<td>音高</td>
+<td>C4</td>
+<td>D4</td>
+<td>E4</td>
+<td>F4</td>
+<td>G4</td>
+<td>A4</td>
+<td>B4</td>
+</tr>
+</tbody>
+</table>
+<p>试着从 <code>1</code> 走到 <code>5</code>，再回到
+<code>1</code>：</p>
+<pre class="text"><code>1 2 3 4 5 4 3 2 1</code></pre>
+<h2 id="2-改变八度把--或--写在数字后面">2. 改变八度：把 <code>.</code>
+或 <code>'</code> 写在数字后面</h2>
+<p>先听同一句旋律在三个音区的区别。下面每行都可以单独试听：</p>
+<pre class="text"><code>1. 2. 3.
+1 2 3
+1&#39; 2&#39; 3&#39;</code></pre>
+<p>每加一个 <code>.</code> 就降低一个八度，每加一个 <code>'</code>
+就升高一个八度。后缀只改变前面那个音的音高，不改变时值。两种后缀不能混用。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th><code>1..</code></th>
+<th><code>1.</code></th>
+<th><code>1</code></th>
+<th><code>1'</code></th>
+<th><code>1''</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>音高</td>
+<td>C2</td>
+<td>C3</td>
+<td>C4</td>
+<td>C5</td>
+<td>C6</td>
+</tr>
+</tbody>
+</table>
+<p>从 <code>7</code> 再往上唱一级，就是高音 <code>1'</code>；从
+<code>1</code> 往下唱一级，就是低音
+<code>7.</code>。试着跨过这两处交界：</p>
+<pre class="text"><code>6. 7. 1 2 3 4 5 6 7 1&#39;</code></pre>
+<h2 id="3-改变半音把-b-或--写在数字前面">3. 改变半音：把 <code>b</code>
+或 <code>#</code> 写在数字前面</h2>
+<p><code>b</code> 降低一个半音，<code>#</code>
+升高一个半音。对比下面三行，每次只改中间的音：</p>
+<pre class="text"><code>1 2 3
+1 b2 3
+1 #2 3</code></pre>
+<p><code>2</code> 是 D4，<code>b2</code> 是 D♭4，<code>#2</code> 是
+D♯4。在钢琴上，<code>#1</code> 和 <code>b2</code>
+是同一个黑键。变音符只管紧随其后的音，所以 <code>#4 4</code>
+的第二个音仍是 F4，也可以写成 <code>#4 =4</code>，用 <code>=</code>
+明示还原。</p>
+<p>组合时记住 <strong>变音符在前，八度在后</strong>：<code>b7.</code> 是
+B♭3，<code>#4'</code> 是 F♯5。试着逐个半音上行：</p>
+<pre class="text"><code>1 #1 2 #2 3 4 #4 5 #5 6 #6 7 1&#39;</code></pre>
+<p><code>3</code> 到 <code>4</code>、<code>7</code> 到 <code>1'</code>
+本来就只差半音，所以中间不用再加音。</p>
+<h2 id="4-安排时间休止延音与小节">4. 安排时间：休止、延音与小节</h2>
+<p>下面每行都占四拍。边听边数「一、二、三、四」，注意第四拍的区别：</p>
+<pre class="text"><code>1 2 3 3
+1 2 3 0
+1 2 3 -</code></pre>
+<ul>
+<li><code>3 3</code>：第四拍再弹一次 <code>3</code>。</li>
+<li><code>3 0</code>：第四拍休止，<code>0</code> 占一拍。</li>
+<li><code>3 -</code>：第四拍继续保持
+<code>3</code>，不重新起音。<code>3 - -</code> 就是三拍。</li>
+</ul>
+<p>用 <code>|</code>
+把小节隔开。小节线本身不占时间。把刚才的后两句连起来，听听第二小节的结尾：</p>
+<pre class="text"><code>1 2 3 0 | 1 2 3 - |</code></pre>
+<h2 id="5-一拍内弹多个音先后弹与一起弹">5.
+一拍内弹多个音：先后弹与一起弹</h2>
+<p>圆括号 <code>()</code> 把一拍均分给里面的音，方括号 <code>[]</code>
+让里面的音同时响起。用相同的三个音对比：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>怎么弹</th>
+<th>共占几拍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 3 5</code></td>
+<td>依次弹，每音一拍</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>(1 3 5)</code></td>
+<td>依次弹，每音三分之一拍</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>[1 3 5]</code></td>
+<td>同时弹，组成和弦</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>和弦可以简写成
+<code>[135]</code>。直接写需要的音，不用写和弦名称。和弦里可以有变音和不同八度的音，如
+<code>[1 b3 5]</code>、<code>[5. 7. 2]</code>，但不能放休止符、分组或延音符。</p>
+<p>现在把这两种括号放进同一个小节：</p>
+<pre class="text"><code>1 (2 3) [135] - |</code></pre>
+<p>第一拍弹 <code>1</code>，第二拍先弹 <code>2</code> 再弹
+<code>3</code>，各占半拍。第三拍同时弹
+<code>1</code>、<code>3</code>、<code>5</code>，保持到第四拍结束。</p>
+<h2 id="6-从一行旋律到一份乐谱">6. 从一行旋律到一份乐谱</h2>
+<p>在交互播放器里可以直接输入旋律。保存为 <code>.snum</code>
+文件时，要在行首标明声部。先用内置的钢琴右手声部
+<code>rh:</code>，把上一节的例子原样写进去：</p>
+<pre class="snum"><code>rh: 1 (2 3) [135] - |</code></pre>
+<p>再加一行左手
+<code>lh:</code>。两行同时开始，对应小节的拍数相同。左手不会自动降低八度，所以低音仍要写
+<code>.</code>：</p>
+<pre class="snum"><code>rh: 1  (2 3) [135] - |
+lh: 1. -     5.    - |</code></pre>
+<p>最后，在开头标明调性、拍号和速度，再加一行踏板
+<code>ped:</code>。<code>^</code> 踩下，<code>-</code>
+保持，<code>_</code>
+抬起。下面两小节都在第一拍踩下踏板，第四拍抬起。</p>
+<pre class="snum"><code>@key: C
+@meter: 4/4
+@tempo: 96
+
+rh:  1  (2 3) [135] - | [135] - (3 2) 1 |
+lh:  1. -     5.    - | 1.    - -     - |
+ped: ^  -     -     _ | ^     - -     _ |</code></pre>
+<h3 id="文件结构与头部">文件结构与头部</h3>
+<p>每行写一条声明或一条声部轨道。事件之间用空格或制表符分隔。支持 LF 和
+CRLF，末行可省略换行符。若一行的首个非空白字符是
+<code>#</code>，整行视为注释。不支持行尾注释：<code>rh: #4</code>
+表示升高第四级音。</p>
+<p>所有声明必须出现在第一条轨道之前。每个元数据字段只能声明一次。</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>默认值</th>
+<th>含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@key</code></td>
+<td><code>C</code></td>
+<td>仅标注调性，不影响演奏。大写 A–G，可加 <code>#</code> 或
+<code>b</code>，末尾加 <code>m</code> 表示小调</td>
+<td><code>@key: Bb</code>、<code>@key: F#m</code></td>
+</tr>
+<tr>
+<td><code>@meter</code></td>
+<td><code>4/4</code></td>
+<td>分子和分母均为正整数。每拍占全音符的 <code>1/分母</code></td>
+<td><code>@meter: 6/8</code></td>
+</tr>
+<tr>
+<td><code>@tempo</code></td>
+<td><code>120</code></td>
+<td>正整数，表示每分钟的拍数，以拍号规定的单位计拍</td>
+<td><code>@tempo: 84</code></td>
+</tr>
+<tr>
+<td><code>@grace</code></td>
+<td>自动</td>
+<td>整组倚音占当前时值的比例，须大于 0 且小于 1</td>
+<td><code>@grace: 1/4</code></td>
+</tr>
+<tr>
+<td><code>@gracevol</code></td>
+<td><code>75</code></td>
+<td>倚音力度占主音力度的百分比（1–100）</td>
+<td><code>@gracevol: 70</code></td>
+</tr>
+<tr>
+<td><code>@legato</code></td>
+<td><code>25</code></td>
+<td>连奏重叠毫秒数（非负整数，0 关闭自动处理）</td>
+<td><code>@legato: 18</code></td>
+</tr>
+</tbody>
+</table>
+<p>例如在 <code>6/8</code>、120 BPM
+下，顶层一拍是一个八分音符，持续半秒。一个六拍小节持续三秒。</p>
+<h3 id="全局速度轨">全局速度轨</h3>
+<p><code>tempo:</code> 是保留轨道名，无须 <code>@voice</code>，不占 MIDI
+通道。每个系统最多一条，不支持派生声部或
+<code>//</code>。小节时值、反复记号须与其他轨道对齐。每个指令占一拍，速度单位同
+<code>@tempo</code>。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>96</code></td>
+<td>立即改为每分钟 96 拍，速度须为正整数</td>
+</tr>
+<tr>
+<td><code>144~120 - -</code></td>
+<td>三拍内渐慢，反向写 <code>120~144 - -</code> 即渐快</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>延长紧邻的渐变（可跨小节），否则保持当前速度</td>
+</tr>
+<tr>
+<td><code>=</code></td>
+<td>恢复谱头速度，未指定时为默认速度</td>
+</tr>
+</tbody>
+</table>
+<p>渐变按拍位置线性改变 BPM，每拍采样 24
+次。省略轨道时沿用上一个系统结束时的速度，不延长渐变。例：</p>
+<pre class="text"><code>rh:    1       2 3 | 4 5 6 |
+tempo: 120~90  - - | = - - |</code></pre>
+<h3 id="声部声明">声部声明</h3>
+<p>语法为 <code>@voice id: 属性=值, ...</code>。声部 ID 区分大小写，以
+ASCII 字母或 <code>_</code> 开头，后面可接字母、数字或
+<code>_</code>。每条声明至少有一个属性。属性顺序不限，同一属性不能重复。</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>默认值</th>
+<th>取值与含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inst</code></td>
+<td><code>piano</code></td>
+<td>GM 音色编号
+<code>0</code>–<code>127</code>、中文名、英文名或别名，例如
+<code>小提琴</code>、<code>violin</code>、<code>40</code></td>
+</tr>
+<tr>
+<td><code>oct</code></td>
+<td><code>0</code></td>
+<td>旋律声部的八度偏移，可正可负，与音符的八度后缀相加</td>
+</tr>
+<tr>
+<td><code>vol</code></td>
+<td><code>90</code></td>
+<td>MIDI 力度 <code>0</code>–<code>127</code></td>
+</tr>
+<tr>
+<td><code>pan</code></td>
+<td><code>0</code></td>
+<td><code>-100</code> 极左，<code>0</code> 居中，<code>+100</code>
+极右</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>melodic</code></td>
+<td><code>melodic</code> 旋律、<code>pedal</code>
+踏板、<code>perc</code> 打击乐</td>
+</tr>
+<tr>
+<td><code>bind</code></td>
+<td>空</td>
+<td>仅用于踏板，绑定用逗号分隔的旋律声部 ID，例如
+<code>bind=right,left</code></td>
+</tr>
+<tr>
+<td><code>cc</code></td>
+<td><code>64</code></td>
+<td>仅用于踏板：延音 <code>64</code>、选择延音 <code>66</code>、弱音
+<code>67</code></td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>空</td>
+<td>仅用于打击乐，将不重复的数字 <code>1</code>–<code>9</code>
+映射到鼓件，例如 <code>map={1:kick, 2:snare}</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>无声部声明</strong>：预置钢琴声部
+<code>rh</code>、<code>lh</code>，两者的 <code>oct</code> 都为
+<code>0</code>，<code>ped</code>
+同时控制两者。一旦显式声明任意声部，这些预置就不再生效。</li>
+<li><strong>派生声部</strong>：<code>right.1</code> 和
+<code>right.2</code> 自动继承 <code>right</code>
+的设置，不必单独声明。它们各有独立的时间线，绑定到 <code>right</code>
+的踏板同时控制两者。</li>
+<li><strong>未声明的声部</strong>：引用未声明的 ID
+时，解析器自动创建默认钢琴声部并记录警告。若显式指定了无法识别的乐器名，转换器会报错，不会自动改用钢琴。</li>
+</ul>
+<p>乐器名不区分英文大小写，忽略空格、下划线和连字符。<code>三角钢琴</code>、<code>钢琴</code>、<code>Acoustic Grand Piano</code>、<code>piano</code>
+和 <code>0</code> 指向同一音色。乐器名无需加引号。声部 ID 和打击乐
+<code>map</code> 的写法不变。在主项目中运行
+<code>stack run SimpleNumericMusicalNotion-exe -- --list-instruments</code>
+查看完整对照表。</p>
+<h4 id="示例同一乐器的两个独立声部">示例：同一乐器的两个独立声部</h4>
+<pre class="snum"><code>@key: G
+@voice right: inst=piano, vol=88
+@voice left: oct=-1, vol=76
+@voice sustain: type=pedal, bind=right,left
+
+right.1: (2&#39;&#39; 7&#39;) 6&#39; (5&#39; 6&#39;) 7&#39; | 6&#39; - - 0 |
+right.2: 7 2&#39; 3&#39; 2&#39;             | [1&#39; #4&#39;] - - 0 |
+left:    5 - 3 -                | 6 - 2 - |
+sustain: ^ - - _                | ^ - - _ |</code></pre>
+<h3 id="调性标注不会移调">调性标注不会移调</h3>
+<p>更改或省略 <code>@key</code> 不改变 MIDI 或 Euterpea
+的演奏音高。例如，肖邦《A 小调圆舞曲》B. 150 的开头写作：</p>
+<pre class="snum"><code>@key: Am
+@meter: 3/4
+rh: 3 | (6 7) 1&#39; 1&#39; | (2&#39; 3&#39;) 4&#39; - |</code></pre>
+<p>弱起的 <code>3</code> 是 E4，随后是
+A4、B4、C5、C5。迁移旧版首调谱时，需要把音符改写为实际音高，不能只改调性标注。例如，旧版
+A 小调的 <code>5.</code> 现在写作 <code>3</code>，旧版 G 大调的
+<code>7</code> 现在写作 <code>#4'</code>（F♯5）。</p>
+<h2 id="7-节奏进阶嵌套分组延音与连音">7.
+节奏进阶：嵌套分组、延音与连音</h2>
+<p>顶层的单音、和弦、休止、分组或延音默认各占一拍。分组把自己获得的时值在直接占时单位之间均分。嵌套分组重复这一规则，不设固定层数上限。</p>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>各音时值，单位为拍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(5 3)</code></td>
+<td><code>1/2</code>、<code>1/2</code></td>
+</tr>
+<tr>
+<td><code>(6. [135])</code></td>
+<td>低音占 <code>1/2</code>，整个和弦占 <code>1/2</code></td>
+</tr>
+<tr>
+<td><code>(1 2 3)t</code> 或 <code>(1 2 3)3:2</code></td>
+<td><code>1/3</code>、<code>1/3</code>、<code>1/3</code></td>
+</tr>
+<tr>
+<td><code>(1 (3 (5 7)))</code></td>
+<td><code>1/2</code>、<code>1/4</code>、<code>1/8</code>、<code>1/8</code></td>
+</tr>
+<tr>
+<td><code>(1 - 2 3)</code></td>
+<td><code>1</code> 占 <code>1/2</code>，<code>2</code> 和 <code>3</code>
+各占 <code>1/4</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>t</code> 要求组内有三个直接子项。使用 <code>m</code> 或
+<code>m:n</code> 标注时，<code>m</code>
+必须等于直接子项数，<code>n</code>
+必须为正数。标注用于校验，不会再次缩放组的时值。</p>
+<ul>
+<li><code>-</code> 延长当前层级的一个单位。<code>5--</code> 等同于
+<code>5 - -</code>。也可延长休止。</li>
+<li><code>~</code>
+本身不占时值。它连接相邻且实际音高相同的音符或和弦，不重新起音，可以跨越小节线。支持
+<code>3~ | 3</code>、<code>3 ~ | 3</code> 和两端标记的
+<code>3~ | 3~ 1</code>。中间若有休止或省略的小节，两音便不再相邻。</li>
+</ul>
+<h3 id="减时与附点后缀">减时与附点后缀</h3>
+<p>每个 <code>&lt;</code> 把时值减半。第一个 <code>&gt;</code>
+增加原时值的一半，第二个再增加四分之一，依此类推。先写减时，再写附点；<code>.</code>
+仍然只表示低八度。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+<th style="text-align: right;">时值（拍）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>普通音符</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>1&gt;</code></td>
+<td>附点</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td><code>1&gt;&gt;</code></td>
+<td>复附点</td>
+<td style="text-align: right;">1.75</td>
+</tr>
+<tr>
+<td><code>1&lt;</code></td>
+<td>减半</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;</code></td>
+<td>再减半</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;&lt;</code></td>
+<td>三次减半</td>
+<td style="text-align: right;">0.125</td>
+</tr>
+<tr>
+<td><code>1&lt;&gt;</code></td>
+<td>减半后附点</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+</tbody>
+</table>
+<p><strong>两种写法对照</strong>：每行的两种写法演奏效果相同。写法一用括号分组，容易看出一拍怎么分；写法二用后缀标明每个音的时值，写附点节奏更直观。</p>
+<table>
+<thead>
+<tr>
+<th>写法一</th>
+<th>写法二</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 (- 3)</code></td>
+<td><code>1&gt; 3&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 - - 2)</code></td>
+<td><code>1&lt;&gt; 2&lt;&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 2)</code></td>
+<td><code>1&lt; 2&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 2 3 4)</code></td>
+<td><code>1&lt;&lt; 2&lt;&lt; 3&lt;&lt; 4&lt;&lt;</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>@meter: 2/4
+rh: 1&gt; 3&lt; | 1&gt;&gt; 3&lt;&lt; | 1&lt;&gt; 2&lt;&lt; 3 |
+lh: 1 -   | 1 -     | 1 -       |</code></pre>
+<p>第一小节是附点四分音符和八分音符（1½、½
+拍）；第二小节是复附点四分音符和十六分音符（1¾、¼ 拍）；第三小节是
+¾、¼、1 拍。</p>
+<p>后缀紧跟单音、和弦、休止或整个分组，写在力度和发音比例之后、<code>-</code>
+或 <code>~</code> 之前，例如
+<code>#1'!80%90&gt;</code>、<code>[135]&lt;</code>、<code>0&lt;</code>、<code>(1 2)&lt;</code>。<code>1&lt;-</code>
+占半拍再延长一拍。分组内按修饰后的时值比例分配，所以
+<code>(1&gt; 3&lt;)</code> 仍共占一拍，两个音各占 ¾ 和 ¼ 拍。前缀
+<code>&gt;[135]</code> 仍表示琶音，<code>&gt;[135]&gt;</code>
+是附点琶音。</p>
+<h3 id="最短时值与-midi-分辨率">最短时值与 MIDI 分辨率</h3>
+<p>语法不限制 <code>&lt;</code> 的个数。连续写 <code>n</code> 个
+<code>&lt;</code> 将当前时值缩短为原来的
+<code>1/2ⁿ</code>，内部用有理数计算。MIDI 导出每个四分音符使用 960
+tick，拍号分母为 <code>d</code> 时，每拍有 <code>3840/d</code>
+tick。起音和松键的绝对位置分别舍入到最近的整数 tick；若落在同一
+tick，导出会报 <code>note duration is below MIDI resolution</code>。</p>
+<p>例如从 4/4
+拍曲首起奏，<code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>（10
+个 <code>&lt;</code>）占 0.9375 tick，导出为 1
+tick；<code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>（11 个
+<code>&lt;</code>）占 0.46875 tick，导出失败。同样从曲首起奏，3/8 拍下
+10 个 <code>&lt;</code> 就会失败，而 2/2 拍下 11 个 <code>&lt;</code>
+仍可导出。嵌套分组、倚音和 <code>%</code> 也会改变实际发声时长。</p>
+<h3
+id="用嵌套休止符或时值后缀逐次缩短音符">用嵌套休止符或时值后缀逐次缩短音符</h3>
+<p>圆括号表示均分，不直接把时值减半。<code>(4)</code> 里只有一个音，所以
+<code>4</code>、<code>(4)</code> 和 <code>((4))</code>
+在顶层都占一整拍。每层加一个休止符
+<code>0</code>，就能把这一层的前半段分给音符或内层分组，后半段留作休止。</p>
+<p>写法二直接缩短 <code>4</code>，再用一个带后缀的休止符补足一拍。例如
+<code>0&lt;&gt;&gt;</code> 是半拍加两个附点，共 1/2 + 1/4 + 1/8 = 7/8
+拍。</p>
+<table>
+<thead>
+<tr>
+<th>写法一：嵌套休止符</th>
+<th>写法二：时值后缀</th>
+<th><code>4</code> 的时值（拍）</th>
+<th>随后休止（拍）</th>
+<th>总时值（拍）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4</code></td>
+<td><code>4</code></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>(4 0)</code></td>
+<td><code>4&lt; 0&lt;</code></td>
+<td>1/2</td>
+<td>1/2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>((4 0) 0)</code></td>
+<td><code>4&lt;&lt; 0&lt;&gt;</code></td>
+<td>1/4</td>
+<td>3/4</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>(((4 0) 0) 0)</code></td>
+<td><code>4&lt;&lt;&lt; 0&lt;&gt;&gt;</code></td>
+<td>1/8</td>
+<td>7/8</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>在交互播放器中任选一行试听。四个音每隔一拍起音，时值依次减半：</p>
+<pre class="text"><code>4 (4 0) ((4 0) 0) (((4 0) 0) 0)
+4 4&lt; 0&lt; 4&lt;&lt; 0&lt;&gt; 4&lt;&lt;&lt; 0&lt;&gt;&gt;</code></pre>
+<p>在默认的 4/4 拍、120 BPM 下，最后一个 <code>4</code>
+是三十二分音符（62.5 毫秒），随后休止 437.5 毫秒。写法一用三个
+<code>0</code> 分段休止，写法二用一个 <code>0&lt;&gt;&gt;</code>
+表示同样长的休止。</p>
+<h3 id="一拍内的常用节奏型">一拍内的常用节奏型</h3>
+<p>以下每行都占一拍。以四分音符为一拍，先把一拍数成四格：<code>-</code>
+占一格并延续前音，<code>0</code> 占一格但不发声。附点节奏也用
+<code>-</code> 写，因为音符后的 <code>.</code> 表示降低八度。</p>
+<table>
+<thead>
+<tr>
+<th>节奏型</th>
+<th>四格写法</th>
+<th>等价的分组写法</th>
+<th>各音时值（拍）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两个八分音符</td>
+<td><code>(1 - 2 -)</code></td>
+<td><code>(1 2)</code></td>
+<td>1/2、1/2</td>
+</tr>
+<tr>
+<td>前八后十六</td>
+<td><code>(1 - 2 3)</code></td>
+<td><code>(1 (2 3))</code></td>
+<td>1/2、1/4、1/4</td>
+</tr>
+<tr>
+<td>前十六后八</td>
+<td><code>(1 2 3 -)</code></td>
+<td><code>((1 2) 3)</code></td>
+<td>1/4、1/4、1/2</td>
+</tr>
+<tr>
+<td>附点八分音符在前</td>
+<td><code>(1 - - 2)</code></td>
+<td>—</td>
+<td>3/4、1/4</td>
+</tr>
+<tr>
+<td>附点八分音符在后</td>
+<td><code>(1 2 - -)</code></td>
+<td>—</td>
+<td>1/4、3/4</td>
+</tr>
+<tr>
+<td>四个十六分音符</td>
+<td><code>(1 2 3 4)</code></td>
+<td><code>((1 2) (3 4))</code></td>
+<td>各 1/4</td>
+</tr>
+</tbody>
+</table>
+<p>下面每行都是一个 4/4 小节，可逐行粘贴到交互播放器中试听。</p>
+<p><strong>均分与摇摆。</strong>
+两行音高相同。第一行每拍两音平分，第二行把一拍分成三份，前音占两份，后音占一份。试着跟着正拍打拍子，听第二个音如何推迟。</p>
+<pre class="text"><code>(1 3) (2 4) (3 5) (4 6) |
+(1 - 3) (2 - 4) (3 - 5) (4 - 6) |</code></pre>
+<p><strong>正拍与反拍。</strong>
+把休止符从每拍末尾移到开头，和弦就会整体晚半拍起音，时值不变。</p>
+<pre class="text"><code>([135] 0) ([135] 0) ([461&#39;] 0) ([572&#39;] 0) |
+(0 [135]) (0 [135]) (0 [461&#39;]) (0 [572&#39;]) |</code></pre>
+<p><strong>同一拍内两音对三音。</strong> <code>//</code>
+让左右两段旋律同时演奏。这里两侧各写满四拍，高音每拍奏两个音，低音每拍奏三个音。两组在每拍开头同时起音，拍内则交错进行。</p>
+<pre class="text"><code>(1 5) (1 5) (1 5) (1 5) // (1. 3. 5.) (1. 3. 5.) (1. 3. 5.) (1. 3. 5.) |</code></pre>
+<h3 id="切分节奏">切分节奏</h3>
+<p>切分的一种常见奏法是在弱拍或弱拍位起音，持续到下一个较强的拍位，在那里不重新起音。写法一用分组和延音标出拍位，写法二直接标出各音的时值。</p>
+<table>
+<thead>
+<tr>
+<th>节奏</th>
+<th>写法一：分组与延音</th>
+<th>写法二：时值后缀</th>
+<th>各音时值（拍）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两音切分</td>
+<td><code>(1 2) -</code></td>
+<td><code>1&lt; 2&gt;</code></td>
+<td>½、1½</td>
+</tr>
+<tr>
+<td>小切分（共一拍）</td>
+<td><code>(1 2 - 3)</code></td>
+<td><code>1&lt;&lt; 2&lt; 3&lt;&lt;</code></td>
+<td>¼、½、¼</td>
+</tr>
+<tr>
+<td>大切分（共两拍）</td>
+<td><code>(1 2) (- 3)</code></td>
+<td><code>1&lt; 2 3&lt;</code></td>
+<td>½、1、½</td>
+</tr>
+<tr>
+<td>四音连续切分</td>
+<td><code>(1 2) (- 3) (- 4)</code></td>
+<td><code>1&lt; 2 3 4&lt;</code></td>
+<td>½、1、1、½</td>
+</tr>
+</tbody>
+</table>
+<p>大切分中，<code>2</code> 在第一拍过半时起音，持续一拍。写法一用
+<code>-</code> 延续到第二拍的前半拍，写法二直接写一个整拍的
+<code>2</code>。也可以写成 <code>(1 2~) (2 3)</code>，用不占时值的
+<code>~</code> 把两个半拍的 <code>2</code> 连起来。</p>
+<pre class="text"><code>拍位：  1   &amp;   2   &amp;
+起音：  1   2   -   3</code></pre>
+<p>以 4/4 拍、每拍 960 个 MIDI tick 为例，从 tick 0
+开始演奏时，<code>2</code> 在 tick 480 起音，tick 1440
+结束。第二拍正拍（tick 960）没有新的起音。</p>
+<h4 id="跨小节切分">跨小节切分</h4>
+<pre class="snum"><code>@meter: 4/4
+rh: (1 (3 (5 7))) (1 2 3)t 0 (5 3~) | (3 1) - (2 3 4)3:2 5 |
+lh: 1. - 5. -                        | 6. - 4. - |</code></pre>
+<p>第一小节的最后半拍和第二小节的最初半拍合成一个持续一拍的
+<code>3</code>。用写法二，右手跨小节的 <code>(5 3~) | (3 1) -</code>
+可以写成 <code>5&lt; 3&lt;~ | 3&lt; 1&gt;</code>。跨小节仍需用
+<code>~</code> 连接同音。</p>
+<h4 id="和弦切分与重音">和弦切分与重音</h4>
+<pre class="snum"><code>rh: (0 [135]!85%95~) ([135] [246]!58) (0 [357]!88%95~) ([357] [4 6 1&#39;]!60) |
+lh: 1.               5.               3.               6.                 |</code></pre>
+<p>左手在每拍正拍起音，右手在第一、三拍的后半拍奏出较强的和弦，跨过下一拍的正拍。<code>!85%95</code>
+只写在连音的起点：力度为 85，发音时长为合并后时值的 95%。</p>
+<p>写法二可以直接写出右手和弦的时值，左手不变：</p>
+<pre class="snum"><code>rh: 0&lt; [135]!85%95 [246]!58&lt; 0&lt; [357]!88%95 [4 6 1&#39;]!60&lt; |</code></pre>
+<h3 id="力度轨">力度轨</h3>
+<p><code>dyn:</code> 控制全局，<code>dyn.rh:</code>
+覆盖右手及其子声部，<code>dyn.rh.1:</code>
+只覆盖该子声部。<code>dyn</code>
+是保留名。目标须为乐谱中的旋律或打击乐声部。每条力度轨按小节与反复记号对齐，不能用
+<code>//</code>，不占 MIDI 通道。</p>
+<pre class="text"><code>rh:     1     2 3 4 | 5 4 3 2 |
+dyn:    pp~90 - - - | f - = - |
+dyn.rh: -     - - - | p - = - |</code></pre>
+<p><code>ppp pp p mp mf f ff fff</code> 依次对应
+<code>24 36 54 72 90 105 116 127</code>，可与
+<code>1</code>–<code>127</code> 混写。每项占一拍，<code>~</code>
+在本拍和紧随的 <code>-</code> 上按拍位置线性渐变，可跨小节。其他
+<code>-</code> 和省略的轨道保持原状态。<code>=</code>
+取消当前层覆盖，全局 <code>=</code> 恢复 <code>mf</code>。</p>
+<p>GM 40–44、48–49、56–79 的旋律声部有力度轨时用连续 CC11（每拍采样 48
+次），<code>vol</code> 或 <code>!</code>
+决定起音力度。其他声部每次起音时计算
+<code>vol × 力度 / 90</code>，取最近整数并限制在
+1–127（<code>vol=0</code> 保持静音），<code>!</code>
+优先。自动控制的子声部独占 MIDI 通道。</p>
+<h3 id="力度与发音时长">力度与发音时长</h3>
+<pre class="text"><code>lh: (1.!62%105 5.!48 1!45) (3!51 1!46 5.!43%90) [135]!60%85- |</code></pre>
+<p>用 <code>!1</code>–<code>!127</code> 覆盖声部默认力度，用
+<code>%1</code>–<code>%200</code> 指定发音时长占记谱时值的百分比（默认
+100）。两者可单独使用，合用时力度在前。标记紧跟音符或整个和弦，置于
+<code>-</code> 或 <code>~</code>
+之前，也适用于打击乐。和弦内各音若需不同力度，可分声部书写。</p>
+<p>连音只在起音处添加标记。先合并延音与连音，再按百分比调整发音时长，最后考虑踏板。<code>%85</code>
+留出间隙，<code>%105</code>
+使相邻音略有重叠，都不移动后续起音。同一通道再次奏响相同音高时，前音的延长部分最迟在此时结束。末音可延长至最后一小节之后。</p>
+<h3 id="起音偏移">起音偏移</h3>
+<p>起音偏移必须以 <code>@</code> 开头。<code>3@-5</code> 是提前 5 ms
+的单音；<code>3-5</code> 等同于
+<code>3- 5</code>，延音符之后可以省略音符前的空格。</p>
+<p><code>@+5%</code> 和 <code>@-5%</code> 分别延迟和提前一拍的
+5%，按原定起音处的速度换算为毫秒，与音符长短无关。<code>2%90@+5%</code>
+中，<code>%90</code> 是发音比例，<code>@+5%</code>
+是偏移。每次起音只能写一个偏移，单位为毫秒或一拍的整数百分比。</p>
+<p>在力度和发音比例之后、时值后缀之前写带符号的整数毫秒数。<code>1 2@+30 3@-20 4</code>
+让 <code>2</code> 晚 30 ms、<code>3</code> 早 20 ms。<code>2-</code>
+延长一拍，<code>2@-30-</code> 提前 30 ms
+并延长一拍。<code>1!85%95@-20&lt;</code> 是提前 20 ms
+的半拍音。连音只在起音处写偏移。</p>
+<p>先按记谱时值、连音、发音比例和连奏确定起止时间，再把两端平移相同的毫秒数，即使中途变速也保持时长。偏移不参与小节对齐。力度轨按实际起音取值，踏板不随音符移动。同通道同音重击时截断重叠部分；提前到曲首之前会报错。</p>
+<p><code>[135]@+20</code> 整体延迟和弦，<code>&gt;15[135]@+20</code>
+保持琶音的 15 ms 间隔。<code>{2@+10}3@-5</code>
+分别移动倚音和主音。分组内可逐音标记，不能给整组或休止符加偏移。</p>
+<h3 id="滑音">滑音</h3>
+<p><code>1&amp;5</code>、<code>1&amp;80&amp;5</code>、<code>1&amp;25%&amp;5</code>
+占两个局部单位，只起音一次，在第二音开始时滑到目标音高。默认 80
+ms（不超过第一音），显式时长用正整数毫秒或一拍的百分比，须能放入第一音。限旋律单音；须避免同通道的其他音同时发声。REPL
+与 MIDI 导出使用 RPN 0 和弯音，纯 Euterpea <code>Music</code>
+仅保留起音和总时长。</p>
+<h3 id="奏法轨">奏法轨</h3>
+<p><code>art.v: arco pizz trem spic</code> 依次选择原音色、GM 45、GM
+44、原音色短弓（默认 <code>%42</code>）。<code>-</code>
+保持，<code>=</code> 继承。仅限旋律声部，每项一拍。</p>
+<h3 id="揉弦">揉弦</h3>
+<p>旋律声部可写 <code>vibrato=5.5/18/120</code>（频率大于 0 且不超过 20
+Hz、深度 0–100 音分、非负延迟毫秒）。<code>vib.v: 0 12~20 - =</code>
+与力度轨同样对齐，按音分覆盖声部 v 的深度。默认
+<code>5.5/0/0</code>。使用通道弯音，按每秒 120 次采样。</p>
+<h3 id="连奏线">连奏线</h3>
+<p>在首个事件前紧贴 <code>/</code>，在末个事件的修饰符后紧贴
+<code>\</code>：<code>rh: /(1 2) {3}4 | 5 -\ /6 7\</code>。连奏不改拍位，也不像
+<code>~</code>
+那样合并起音。连奏线可在同一旋律声部的同一条并行线上跨小节、跨系统，但不能嵌套。反复播放时也要配对；<code>//</code>
+仍表示并行。</p>
+<p>试听和 MIDI 导出时，相邻音默认重叠 <code>@legato</code>
+毫秒，最多为前后两音较短时值的四分之一。同音重击提前半个重叠量松键，乐句末音也提前半个受限重叠量收束。休止不自动连接。显式
+<code>%</code>（包括
+<code>%100</code>）优先于连奏处理。踏板共鸣独立生效。</p>
+<p>以每分钟 120 拍、每音一拍（500 ms）、相邻音高不同且不踩踏板为例：</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th style="text-align: right;">实际发声时长</th>
+<th>与下一音的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%50</code></td>
+<td style="text-align: right;">250 ms</td>
+<td>间隔 250 ms</td>
+</tr>
+<tr>
+<td><code>%90</code></td>
+<td style="text-align: right;">450 ms</td>
+<td>间隔 50 ms</td>
+</tr>
+<tr>
+<td><code>%100</code></td>
+<td style="text-align: right;">500 ms</td>
+<td>无缝衔接</td>
+</tr>
+<tr>
+<td><code>%105</code></td>
+<td style="text-align: right;">525 ms</td>
+<td>重叠 25 ms</td>
+</tr>
+<tr>
+<td><code>%110</code></td>
+<td style="text-align: right;">550 ms</td>
+<td>重叠 50 ms</td>
+</tr>
+</tbody>
+</table>
+<h3 id="倚音回音颤音与琶音">倚音、回音、颤音与琶音</h3>
+<table>
+<thead>
+<tr>
+<th>装饰音（Ornament）</th>
+<th>SNum 写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短倚音 Short grace note</td>
+<td><code>{2}3</code></td>
+</tr>
+<tr>
+<td>长倚音 Long grace note</td>
+<td><code>{1/2:2}3</code></td>
+</tr>
+<tr>
+<td>上波音 Upper mordent</td>
+<td><code>{3 4}3</code></td>
+</tr>
+<tr>
+<td>下波音 Lower mordent</td>
+<td><code>{3 2}3</code></td>
+</tr>
+<tr>
+<td>回音 Turn</td>
+<td><code>{4 3 2}3</code></td>
+</tr>
+<tr>
+<td>逆回音 Inverted turn</td>
+<td><code>{2 3 4}3</code></td>
+</tr>
+<tr>
+<td>半音装饰音 Chromatic ornament</td>
+<td><code>{#4 5 #4}5</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="snum"><code>rh: {2}3 {1/2:2}3 {4 3 2}3 {3 4}*4:3 |
+rh.1: 1 {5 6}&gt;7 (3 4)*4 &gt;[135] |</code></pre>
+<p>每种写法只占当前层级的一个时值单位，嵌套在分组内也一样。花括号内写单音，用空格分开。主音可以是单音或和弦。</p>
+<ul>
+<li><code>{2}3</code> 从拍点开始演奏倚音，推迟主音
+<code>3</code>。<code>{1/2:2}3</code>
+让两音各占一半时值。<code>{4 3 2}3</code> 表示回音，<code>{3 4}3</code>
+表示上波音。</li>
+<li><code>{5 6}&gt;7</code> 从同一分支的前一个音或休止中借时，主音
+<code>7</code>
+仍在拍点起音。可以跨小节借时，但不能占完前一个事件。只有这种写法能用
+<code>1/1</code>，例如
+<code>1 - {1/1:5 6}&gt;7</code>。连音只在首次起音处添加装饰音。</li>
+<li><code>{3 4}*4:3</code> 在<strong>倚音时值内</strong>重复四次
+<code>3 4</code>，再奏主音
+<code>3</code>。相比之下，<code>(3 4)*4</code>
+将<strong>整个时值单位</strong>均分为八个音。次数表示总演奏遍数（1–1024），不增加小节拍数。</li>
+</ul>
+<p>局部分数优先于
+<code>@grace</code>。两者均省略时，整组倚音至少占当前时值的四分之一，尽量为每音留出
+50 毫秒，最多占一半。各倚音均分这段时间。可独立使用 <code>!</code> 和
+<code>%</code>：在默认 <code>@gracevol</code>
+下，<code>{5!45 6%85}7!80</code> 的第二个倚音力度为 60。</p>
+<h4 id="倚音的总时值和逐音控制">倚音的总时值和逐音控制</h4>
+<p><code>{1/2:2}3</code> 中，<code>1/2</code>
+是整组倚音占当前时值的比例，<code>:</code>
+分隔比例与音符，<code>2</code> 是倚音，<code>3</code>
+是必需的主音。若当前事件占半拍，倚音只占 ¼ 拍。拍前写法
+<code>1 {1/2:2}&gt;3</code> 仍按 <code>3</code>
+所在事件的时值计算借时量，但从 <code>1</code> 的尾部取时。</p>
+<p>下表每行共一拍，主音 <code>3</code> 都从半拍处开始。<code>%</code>
+只改变松键时间；若要改变起音间隔，用普通分组和 <code>-</code>
+分配时值。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th><code>1</code> 的发声时长</th>
+<th><code>2</code> 的起音位置</th>
+<th><code>2</code> 的发声时长</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{1/2:1 2}3</code></td>
+<td>¼ 拍</td>
+<td>¼ 拍处</td>
+<td>¼ 拍</td>
+</tr>
+<tr>
+<td><code>{1/2:1%50 2%100}3</code></td>
+<td>⅛ 拍</td>
+<td>¼ 拍处</td>
+<td>¼ 拍</td>
+</tr>
+<tr>
+<td><code>((1 2 -) 3)</code></td>
+<td>⅙ 拍</td>
+<td>⅙ 拍处</td>
+<td>⅓ 拍</td>
+</tr>
+<tr>
+<td><code>((1 - 2) 3)</code></td>
+<td>⅓ 拍</td>
+<td>⅓ 拍处</td>
+<td>⅙ 拍</td>
+</tr>
+</tbody>
+</table>
+<p>花括号内不能逐音写 <code>&lt;</code>、<code>&gt;</code> 或
+<code>-</code>。改用普通分组后不再自动应用 <code>@gracevol</code>，可用
+<code>!</code> 指定力度，如 <code>((1!55 2!60 -) 3!80)</code>。</p>
+<h4 id="琶音方向与间隔">琶音方向与间隔</h4>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>起音顺序</th>
+<th>相邻起音间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[135]</code></td>
+<td>同时</td>
+<td>0 毫秒</td>
+</tr>
+<tr>
+<td><code>&gt;[135]</code></td>
+<td>低到高</td>
+<td>自动</td>
+</tr>
+<tr>
+<td><code>&lt;[135]</code></td>
+<td>高到低</td>
+<td>自动</td>
+</tr>
+<tr>
+<td><code>&gt;20[135]</code></td>
+<td>低到高</td>
+<td>20 毫秒</td>
+</tr>
+<tr>
+<td><code>&lt;20[135]</code></td>
+<td>高到低</td>
+<td>20 毫秒</td>
+</tr>
+</tbody>
+</table>
+<p>前缀按实际音高排序，<code>&gt;[531]</code> 与 <code>&gt;[135]</code>
+等效。省略数字时，间隔为当前时值的四分之一除以和弦音数。显式间隔为正整数毫秒，不随速度或分组缩放。最后一个音必须在和弦本身的时值内起音，不计后续延音或连音，否则播放和
+MIDI 导出会报错。</p>
+<p>后缀仍控制时值：<code>&lt;20[135]&lt;</code>
+占半拍，<code>5</code>、<code>3</code>、<code>1</code> 分别在第
+0、20、40
+毫秒起音。各音的记谱结束时间相同，再分别按发音时长比例调整。MIDI
+导出时起音位置取整到最近的 tick。</p>
+<h2 id="8-系统与局部复调">8. 系统与局部复调</h2>
+<p>空行开始一个新系统。同一系统中，每条轨道最多出现一次，所有轨道的小节数必须相同。对应小节的拍数必须相等，但弱起小节不必写满拍号规定的拍数。末尾的
+<code>|</code> 可以省略。未写出的轨道在整个系统内休止。</p>
+<p><code>//</code>
+只在当前小节中开启另一条同时演奏的旋律线。各分支必须等长。若多条旋律持续跨越多个小节，建议改用派生声部。</p>
+<h3 id="反复">反复</h3>
+<p>用 <code>|:</code> 标记反复段的第一个小节起点，用 <code>:|</code>
+标记最后一个小节终点。默认演奏两遍。紧接 <code>:|</code> 写
+<code>*N</code>
+指定<strong>总演奏遍数</strong>，包含第一遍。<code>:|*1</code>
+只演奏一遍，<code>:|*2</code> 等同于 <code>:|</code>，<code>:|*3</code>
+总共演奏三遍。次数不能为零或负数。</p>
+<pre class="snum"><code>@meter: 2/4
+rh:  5 6 |: 1 2 | 3 4 :|*3 5 - |
+lh:  0 0 |: 1. - | 4. - :|*3 1. - |
+ped: 0 0 |: ^84 _ | ^72 _ :|*3 ^96 _ |</code></pre>
+<p>首尾两小节各演奏一遍，中间两小节整体演奏三遍，共八小节。同一系统内所有写出的轨道（包括踏板和打击乐）必须在相同位置标记反复，且次数一致。省略的轨道仍然休止。反复记号代替普通小节线，不能放在小节内部或只作用于
+<code>//</code> 的某条分支。</p>
+<p>反复可以嵌套，也可以跨系统。外层每次重新开始时，内层反复也从头计算。以下示例将
+<code>1 2 2 3</code> 整体演奏两遍：</p>
+<pre class="snum"><code>@meter: 1/4
+rh: |: 1 |: 2 :|
+
+rh: 3 :|</code></pre>
+<p>Euterpea 和 MIDI 共用 <code>SNum.playbackBars</code>
+展开反复，效果等同于按演奏顺序逐小节抄写。</p>
+<h3 id="示例弱起与局部双声部">示例：弱起与局部双声部</h3>
+<pre class="snum"><code>rh: (5 6) | 5&#39; - - - // 3&#39; 2&#39; 1&#39; 2&#39; | [135]--- |
+lh: 0     | 4.. (1. 4. 6.) 1 4      | 1.. [5. 1 3] - - |</code></pre>
+<p>弱起小节占一拍。第二小节的两条分支各占四拍。若写成
+<code>(5' - - -) // (3' 2' 1' 2')</code>，每条分支都会缩短到一拍，与左手不符。</p>
+<h3
+id="示例弦乐延后进入的稀疏三重奏">示例：弦乐延后进入的稀疏三重奏</h3>
+<pre class="snum"><code>@key: A
+@meter: 3/4
+@tempo: 112
+@voice p: inst=piano, vol=84
+@voice v: inst=40, oct=1, pan=-30
+@voice c: inst=cello, oct=-1, pan=30
+
+p: [6 #1&#39; 3&#39;] - - | [#4 6 #1&#39;] - - |
+
+v: #1&#39; - 3&#39;       | (#4&#39; 3&#39;) #1&#39; - |
+c: 6 - -          | #4 - #1 |
+p: [6 #1&#39; 3&#39;] - - | [#4 6 #1&#39;] - - |</code></pre>
+<p>GM 编号 <code>40</code>
+表示小提琴。小提琴和大提琴在钢琴演奏六拍后进入，而不是从文件开头就发声。</p>
+<h2 id="9-踏板与打击乐">9. 踏板与打击乐</h2>
+<p>踏板轨用 <code>^</code> 紧接 0 到 127
+的十进制整数表示深度。每条指令占一个时值单位，默认在起点生效。踏板只能绑定旋律声部。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>MIDI 延音踏板控制器（CC64）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code> 或 <code>^127</code></td>
+<td>完全踩下（127）</td>
+</tr>
+<tr>
+<td><code>^1</code> 到 <code>^126</code></td>
+<td>指定中间深度，例如 <code>^64</code></td>
+</tr>
+<tr>
+<td><code>_</code> 或 <code>^0</code></td>
+<td>完全抬起（0）</td>
+</tr>
+<tr>
+<td><code>-</code> 或单独的 <code>0</code></td>
+<td>不发送控制消息，保持原有深度</td>
+</tr>
+<tr>
+<td><code>^+40</code>、<code>^96+40</code></td>
+<td>延迟 40 毫秒后设置深度 127 或 96</td>
+</tr>
+<tr>
+<td><code>_^</code>、<code>_^+60</code>、<code>_^96+60</code></td>
+<td>立即抬起，延迟后重新踩下，默认 40 毫秒、深度 127</td>
+</tr>
+<tr>
+<td><code>^0~127 -</code></td>
+<td>两拍内线性渐踩，反向写 <code>^127~0 -</code> 即渐抬</td>
+</tr>
+</tbody>
+</table>
+<p>延迟为正整数毫秒，必须小于当前时值；换踏板的目标深度不能为零。渐变延续到连续
+<code>-</code> 结束，每拍采样 24 次，结束点有新指令时以新指令为准。用
+<code>@voice mid: type=pedal, cc=66, bind=rh</code>
+指定选择延音，只保留踩下时已按住的键。<code>cc=67</code>
+为弱音踏板，交互试听时新音力度约为原来的 75%。MIDI
+保留完整控制值而不改写力度。</p>
+<pre class="snum"><code>@meter: 3/4
+rh:  (1 2) 3 3 | 5 - 0 |
+lh:  1. [135] [135] | 5. [572&#39;] 0 |
+ped: ^96 ^72 (^48 _) | ^112 - (^80 ^56 ^24 ^0) |</code></pre>
+<p>分组允许在一拍中多次改变踏板深度。每个值代表一次离散变化，不会自动插值。导出
+MIDI 时保留所有数值。支持连续 CC64
+的钢琴音源可表现半踏；仅支持开关的播放器以及 <code>toMusic</code> 将
+0–63 视为抬起、64–127 视为踩下。完整示例见<a
+href="examples/piano/chopin-b150.snum">肖邦《A 小调圆舞曲》B.
+150</a>。</p>
+<p>打击乐轨中的非零数字不表示音级，而是选择映射的鼓件。不能使用变音符或八度后缀。<code>[13]</code>
+表示同时敲击两个鼓件。常用鼓件名有
+<code>kick</code>、<code>snare</code>、<code>hihat</code>、<code>open_hihat</code>、<code>crash</code>、<code>ride</code>
+和 <code>clap</code>。</p>
+<h3 id="示例68-拍鼓组与贝斯">示例：6/8 拍鼓组与贝斯</h3>
+<pre class="snum"><code>@meter: 6/8
+@tempo: 144
+@voice bass: inst=electric_bass, oct=-2
+@voice kit: type=perc, map={1:kick, 2:snare, 3:hihat, 4:crash}, vol=95
+
+bass: 1 - 5 6 - 5              | 4 - 1 5 - - |
+kit:  [14] 3 (3 3) [23] 3 3   | [13] 3 3 [23] 3 (3 (3 3)) |</code></pre>
+<p>另见<a href="examples/piano/band.snum">完整乐队总谱</a>。</p>
+<h2 id="10-文法">10. 文法</h2>
+<p>以下采用简化 EBNF。<code>{ x }</code>
+表示重复零次或多次，<code>[ x ]</code>
+表示可选，带引号的符号表示字面量。为便于阅读，省略了分隔符周围可选的水平空白、整行注释及头部空行。<code>gap</code>
+表示一个或多个空格或制表符。末行可用文件结束符代替
+<code>eol</code>。解析后还要检查前述声部约束。</p>
+<pre class="ebnf"><code>score      = { header, eol }, system, { blank, { blank }, system } ;
+header     = &quot;@key:&quot;, key | &quot;@meter:&quot;, uint, &quot;/&quot;, uint | &quot;@tempo:&quot;, uint
+           | &quot;@grace:&quot;, uint, &quot;/&quot;, uint | &quot;@gracevol:&quot;, uint | &quot;@legato:&quot;, uint
+           | &quot;@voice&quot;, gap, id, &quot;:&quot;, attr, { &quot;,&quot;, attr } ;
+key        = (&quot;A&quot; | &quot;B&quot; | &quot;C&quot; | &quot;D&quot; | &quot;E&quot; | &quot;F&quot; | &quot;G&quot;), [&quot;#&quot; | &quot;b&quot;], [&quot;m&quot;] ;
+attr       = &quot;inst=&quot;, (instrument | uint) | (&quot;oct=&quot; | &quot;vol=&quot; | &quot;pan=&quot;), int
+           | &quot;vibrato=&quot;, uint, [&quot;.&quot;, uint], &quot;/&quot;, uint, &quot;/&quot;, uint
+           | &quot;type=&quot;, (&quot;melodic&quot; | &quot;pedal&quot; | &quot;perc&quot;)
+           | &quot;cc=&quot;, (&quot;64&quot; | &quot;66&quot; | &quot;67&quot;)
+           | &quot;bind=&quot;, id, { &quot;,&quot;, id } | &quot;map={&quot;, pair, { &quot;,&quot;, pair }, &quot;}&quot; ;
+instrument = ? 中英文乐器名或别名，可含数字、空格、下划线和连字符 ? ;
+pair       = uint, &quot;:&quot;, id ;
+system     = track, { track } ;
+track      = artTrack | vibTrack | dynTrack | tempoTrack | id, [&quot;.&quot;, uint], &quot;:&quot;, { &quot;|:&quot; }, measure, { boundary, measure }, { close }, [&quot;|&quot;], eol ;
+artTrack   = &quot;art.&quot;, id, [&quot;.&quot;, uint], &quot;:&quot;, { &quot;|:&quot; }, artBar, { boundary, artBar }, { close }, [&quot;|&quot;], eol ;
+artBar     = artMark, { gap, artMark } ;
+artMark    = &quot;arco&quot; | &quot;pizz&quot; | &quot;trem&quot; | &quot;spic&quot; | &quot;-&quot; | &quot;=&quot; ;
+vibTrack   = &quot;vib.&quot;, id, [&quot;.&quot;, uint], &quot;:&quot;, { &quot;|:&quot; }, vibBar, { boundary, vibBar }, { close }, [&quot;|&quot;], eol ;
+vibBar     = vibMark, { gap, vibMark } ;
+vibMark    = uint, [&quot;~&quot;, uint] | &quot;-&quot; | &quot;=&quot; ;
+dynTrack   = &quot;dyn&quot;, [&quot;.&quot;, id, [&quot;.&quot;, uint]], &quot;:&quot;, { &quot;|:&quot; }, dynBar, { boundary, dynBar }, { close }, [&quot;|&quot;], eol ;
+dynBar     = dynMark, { gap, dynMark } ;
+dynMark    = level, [&quot;~&quot;, level] | &quot;-&quot; | &quot;=&quot; ;
+level      = uint | &quot;ppp&quot; | &quot;pp&quot; | &quot;p&quot; | &quot;mp&quot; | &quot;mf&quot; | &quot;f&quot; | &quot;ff&quot; | &quot;fff&quot; ;
+tempoTrack = &quot;tempo:&quot;, { &quot;|:&quot; }, tempoBar, { boundary, tempoBar }, { close }, [&quot;|&quot;], eol ;
+tempoBar   = tempoMark, { gap, tempoMark } ;
+tempoMark  = uint, [&quot;~&quot;, uint] | &quot;-&quot; | &quot;=&quot; ;
+boundary   = &quot;|&quot;, { &quot;|:&quot; } | &quot;|:&quot;, { &quot;|:&quot; } | close, { close }, [&quot;|&quot;], { &quot;|:&quot; } ;
+close      = &quot;:|&quot;, [&quot;*&quot;, uint] ;
+measure    = sequence, { &quot;//&quot;, sequence } ;
+sequence   = event, { gap, event } ; (* 延音符与下一音符之间可省略 gap *)
+event      = [&quot;/&quot;], ((group | [grace], strike | roll, chord, expression | &quot;0&quot;), duration, { &quot;-&quot; | &quot;~&quot; } | &quot;-&quot; | slide), [&quot;\&quot;] | &quot;~&quot; | pedal ;
+slide      = note, &quot;&amp;&quot;, [uint, [&quot;%&quot;], &quot;&amp;&quot;], note ;
+roll       = (&quot;&gt;&quot; | &quot;&lt;&quot;), [uint] ;
+duration   = { &quot;&lt;&quot; }, { &quot;&gt;&quot; } ;
+strike     = (chord | note), expression ;
+expression = [&quot;!&quot;, uint], [&quot;%&quot;, uint], [&quot;@&quot;, (&quot;+&quot; | &quot;-&quot;), uint, [&quot;%&quot;]] ;
+grace      = &quot;{&quot;, [uint, &quot;/&quot;, uint, &quot;:&quot;], note, expression, { gap, note, expression }, &quot;}&quot;, [&quot;*&quot;, uint], [&quot;&gt;&quot; | &quot;:&quot;] ;
+pedal      = &quot;^&quot;, [uint], [&quot;+&quot;, uint] | &quot;^&quot;, uint, &quot;~&quot;, uint | &quot;_&quot; | &quot;_^&quot;, [uint], [&quot;+&quot;, uint] ;
+group      = &quot;(&quot;, sequence, &quot;)&quot;, [&quot;t&quot; | uint, [&quot;:&quot;, uint]], [&quot;*&quot;, uint] ;
+chord      = &quot;[&quot;, note, { [gap], note }, &quot;]&quot; ;
+note       = [&quot;#&quot; | &quot;b&quot; | &quot;=&quot;], nonzero, [octave] ;
+octave     = &quot;&#39;&quot;, { &quot;&#39;&quot; } | &quot;.&quot;, { &quot;.&quot; } ;
+id         = (letter | &quot;_&quot;), { letter | digit | &quot;_&quot; } ;
+int        = [&quot;+&quot; | &quot;-&quot;], uint ;
+uint       = digit, { digit } ;
+digit      = &quot;0&quot; | nonzero ;
+nonzero    = &quot;1&quot; | &quot;2&quot; | &quot;3&quot; | &quot;4&quot; | &quot;5&quot; | &quot;6&quot; | &quot;7&quot; | &quot;8&quot; | &quot;9&quot; ;
+letter     = ? ASCII A-Z or a-z ? ;
+gap        = ? one or more spaces or tabs ? ;
+blank      = [gap], eol ;
+eol        = ? LF or CRLF ? ;</code></pre>
+<h2 id="11-解析器接口与错误诊断">11. 解析器接口与错误诊断</h2>
+<p>在仓库根目录执行 <code>stack build snum</code>。<a
+href="https://github.com/HaskellZhangSong/SimpleNumericMusicalNotion/blob/master/snum/src/SNum/Lexer.x">Alex
+词法分析器</a>与 <a
+href="https://github.com/HaskellZhangSong/SimpleNumericMusicalNotion/blob/master/snum/src/SNum/Parser.y">Happy
+文法</a> 通过
+<code>SNum.parseScore :: String -&gt; Either String Score</code> 生成<a
+href="https://github.com/HaskellZhangSong/SimpleNumericMusicalNotion/blob/master/snum/src/SNum/AST.hs">抽象语法树</a>。解析成功后可读取
+<code>warnings</code>。语法错误的行号和列号从 1
+开始。轨道校验会指出声部，拍数不一致时还会指出小节编号。</p>
+<table>
+<thead>
+<tr>
+<th>错误输入</th>
+<th>原因</th>
+<th>修正</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rh: 1 (2 3</code></td>
+<td>第 1 行第 11 列缺少 <code>)</code></td>
+<td><code>rh: 1 (2 3)</code></td>
+</tr>
+<tr>
+<td><code>rh: 1 // 2 3</code></td>
+<td>两条分支分别占一拍和两拍</td>
+<td><code>rh: 1 // (2 3)</code></td>
+</tr>
+<tr>
+<td><code>rh: (1 2)3:2</code></td>
+<td>标注三个子项，实际只有两个</td>
+<td><code>rh: (1 2 3)3:2</code></td>
+</tr>
+<tr>
+<td><code>rh: 1~ 2</code></td>
+<td>不同音高不能连音</td>
+<td><code>rh: 1~ 1</code></td>
+</tr>
+</tbody>
+</table>
+<p>解析器负责检查结构、属性、声部类型与小节对齐。转换器负责检查连音、乐器名、鼓件名和音高范围。导出
+MIDI 时还会检查可用通道、拍号编码、速度范围和时间精度。</p>
+<h2 id="乐谱示例">乐谱示例</h2>
+<table>
+<thead>
+<tr>
+<th>示例</th>
+<th>SNum</th>
+<th>MIDI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原创钢琴小品《雨后微光》：6/8 拍分解和弦与双声部旋律</td>
+<td><a href="examples/piano/after-rain.snum">乐谱</a></td>
+<td><a href="examples/piano/after-rain.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>原创钢琴小品《再听一遍》：左右手交替奏出同一短句</td>
+<td><a href="examples/piano/once-more.snum">乐谱</a></td>
+<td><a href="examples/piano/once-more.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>原创 A 小调圆舞曲《灯影回旋》：弱起、同主音大调中段与变奏再现</td>
+<td><a href="examples/piano/lamplight-waltz.snum">乐谱</a></td>
+<td><a href="examples/piano/lamplight-waltz.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>钢琴独奏：踏板与局部复调</td>
+<td><a href="examples/piano/piano-solo.snum">乐谱</a></td>
+<td><a href="examples/piano/piano-solo.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>《晴窗》：由上面的四小节钢琴独奏扩写而成，左右手交替呈现主题</td>
+<td><a href="examples/piano/piano-solo-full.snum">乐谱</a></td>
+<td><a href="examples/piano/piano-solo-full.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>钢琴、小提琴与大提琴三重奏：钢琴引子后弦乐进入</td>
+<td><a href="examples/piano/piano-trio.snum">乐谱</a></td>
+<td><a href="examples/piano/piano-trio.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>流行乐队：电钢琴、贝斯与鼓组</td>
+<td><a href="examples/piano/band.snum">乐谱</a></td>
+<td><a href="examples/piano/band.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>钢琴右手双派生声部</td>
+<td><a href="examples/piano/derived-voices.snum">乐谱</a></td>
+<td><a href="examples/piano/derived-voices.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>莫扎特：《G 大调小步舞曲》K. 1e（两段反复，均带弱起）</td>
+<td><a href="examples/piano/mozart-k1e.snum">乐谱</a></td>
+<td><a href="examples/piano/mozart-k1e.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>佩措尔德：《G 大调小步舞曲》BWV Anh.
+114（选自《安娜·玛格达莱娜·巴赫的音乐笔记本》）</td>
+<td><a href="examples/piano/petzold-bwv-anh-114.snum">乐谱</a></td>
+<td><a href="examples/piano/petzold-bwv-anh-114.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>巴赫：《G 大调第一无伴奏大提琴组曲》BWV 1007，仅前奏曲</td>
+<td><a href="examples/piano/bach-bwv1007-prelude.snum">乐谱</a></td>
+<td><a href="examples/piano/bach-bwv1007-prelude.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>巴赫：《十二平均律钢琴曲集》第一卷第 1 首，C 大调，BWV
+846，仅前奏曲</td>
+<td><a href="examples/piano/bach-bwv846-prelude.snum">乐谱</a></td>
+<td><a href="examples/piano/bach-bwv846-prelude.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>莫扎特：《小星星变奏曲》K. 265</td>
+<td><a href="examples/piano/mozart-k265.snum">乐谱</a></td>
+<td><a href="examples/piano/mozart-k265.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>博凯里尼：《小步舞曲与三声中部》，G.
+275（小提琴、中提琴、弦乐拨奏与大提琴）</td>
+<td><a href="examples/violin/boccherini-g275.snum">乐谱</a></td>
+<td><a href="examples/violin/boccherini-g275.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>贝多芬：《致爱丽丝》，A 小调小品，WoO 59</td>
+<td><a href="examples/piano/beethoven-woo59.snum">乐谱</a></td>
+<td><a href="examples/piano/beethoven-woo59.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>肖邦：《A 小调圆舞曲》B. 150（遗作）</td>
+<td><a href="examples/piano/chopin-b150.snum">乐谱</a></td>
+<td><a href="examples/piano/chopin-b150.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>肖邦：《离别曲》E 大调练习曲 Op. 10 No. 3（<a
+href="https://noctavepiano.com/en/sheet-music/chopin-etude-op10-3/">Noctave
+整理的巴黎初版</a>，<a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</td>
+<td><a href="examples/piano/chopin-op10-no3.snum">乐谱</a></td>
+<td><a href="examples/piano/chopin-op10-no3.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>帕赫贝尔《卡农》C 大调钢琴简编：第一小提琴旋律与三和弦伴奏（<a
+href="https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047">Michael
+Fischer v. Mollard 制谱</a>，<a
+href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）</td>
+<td><a href="examples/piano/canon-in-c.snum">乐谱</a></td>
+<td><a href="examples/piano/canon-in-c.mid">MIDI</a></td>
+</tr>
+<tr>
+<td>肖邦：《升 C 小调幻想即兴曲》Op.
+66（连奏、旋律重音交替、弹性速度与尾声左手歌唱旋律）</td>
+<td><a href="examples/piano/chopin-op66.snum">乐谱</a></td>
+<td><a href="examples/piano/chopin-op66.mid">MIDI</a></td>
+</tr>
+</tbody>
+</table>
+<p>莫扎特示例依据 <a
+href="https://beatnoteplay.com/en/sheet-music/twinkle-variations-k265-mozart/">BeatNote
+的公版乐谱</a> 转写，包含主题、十二段变奏与尾声。25
+处完全相同的乐段使用反复记号。第一变奏的 A
+段因两遍结尾不同，仍分别写出。播放时采用固定的 120 BPM
+和统一力度，未模拟装饰音与演奏法。末段按每小节三拍编排，但 MIDI
+文件中的拍号标记仍为全曲统一的 2/4。</p>
+<p>肖邦示例依据 <a
+href="https://beatnoteplay.com/en/sheet-music/waltz-in-a-minor-chopin/">BeatNote
+的公版乐谱</a> 转写，采用 3/4 拍、88
+BPM。两处反复的第二遍使用不同的踏板深度，因此保留展开写法。第 4 小节的
+<code>{3' 4'}3'</code> 等双倚音按 <code>@grace: 1/4</code>
+占八分音符时值的四分之一，即 1/8 拍。第 55 小节用 <code>(3' 4')*4</code>
+演奏一拍颤音。新增踏板轨是演奏诠释，并非肖邦原谱的踏板标记。</p>
+</body>
+</html>

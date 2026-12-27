@@ -1,0 +1,13 @@
+@key: C
+@meter: 4/4
+@tempo: 76
+
+# Measures 1-2: broken chords and sustain pedal
+rh:  (3' 5') 7'         -  (6' 5') | (3' 2') 1'         -  0  |
+lh:  1..     (5. 1. 3.) 5. 1       | 6..     (3. 6. 1.) 3. 6. |
+ped: ^       -          -  _       | ^       -          -  _  |
+
+# Measures 3-4: two four-beat right-hand lines in measure 3
+rh:  5'  -          - - // 3' 2' 1' 2' | [1' 3' 5'] -        - - |
+lh:  4.. (1. 4. 6.) 1 4                | 1..        [5. 1 3] - - |
+ped: ^   -          - _                | ^          -        - _ |

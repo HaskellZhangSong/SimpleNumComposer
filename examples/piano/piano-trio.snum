@@ -1,0 +1,21 @@
+@key: A
+@meter: 3/4
+@tempo: 112
+
+@voice p_rh: inst=piano, oct=0, vol=84, pan=0
+@voice p_lh: inst=piano, oct=-1, vol=78, pan=0
+@voice ped: type=pedal, bind=p_rh,p_lh
+@voice vln: inst=violin, oct=1, vol=88, pan=-30
+@voice clo: inst=cello, oct=-1, vol=82, pan=30
+
+# Measures 1-2: piano introduction, strings rest
+p_rh: [6 #1' 3'] -       -       | [#4 6 #1'] -         -         |
+p_lh: 6          [3' 6'] [3' 6'] | #4         [#1' #4'] [#1' #4'] |
+ped:  ^          -       _       | ^          -         _         |
+
+# Measures 3-4: violin and cello enter
+vln:  #1'        -       3'      | (#4' 3')   #1'       -         |
+clo:  6          -       -       | #4         -         #1        |
+p_rh: [6 #1' 3'] -       -       | [#4 6 #1'] -         -         |
+p_lh: 6          [3' 6'] [3' 6'] | #4         [#1' #4'] [#1' #4'] |
+ped:  ^          -       _       | ^          -         _         |
