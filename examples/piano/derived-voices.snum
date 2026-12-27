@@ -1,0 +1,10 @@
+@key: G
+@meter: 4/4
+@tempo: 84
+
+@voice p_rh: inst=piano, oct=0, vol=88
+@voice p_lh: inst=piano, oct=-1, vol=76
+
+p_rh.1: (2'' 7') 6' (5' 6') 7' | 6'       - - 0 |
+p_rh.2: 7        2' 3'      2' | [1' #4'] - - 0 |
+p_lh:   5        -  3       -  | 6        - 2 - |

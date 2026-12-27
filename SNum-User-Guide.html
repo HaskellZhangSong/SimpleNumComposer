@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.15" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>SNum-User-Guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode, :not(pre) > code.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 id="snum-composer-user-guide">SNum Composer User Guide</h1>
+<p>English | <a href="SNum-使用说明书.html">简体中文</a></p>
+<p>Use SNum Composer to write music in SNum text notation and hear it
+through MIDI playback. Practice each hand separately, add a sustain
+pedal or a drum beat, then save your work as editable <code>.snum</code>
+text or export a <code>.mid</code> file.</p>
+<table>
+<thead>
+<tr>
+<th>I want to…</th>
+<th>Start here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hear my first notes</td>
+<td><a href="#start-the-player">Start the player</a></td>
+</tr>
+<tr>
+<td>Learn the notation</td>
+<td><a href="#start-with-three-notes">Start with three notes</a> · <a
+href="#syncopation">Syncopation</a></td>
+</tr>
+<tr>
+<td>Add ornaments and control rhythm and touch</td>
+<td><a href="#ornaments">Ornaments</a> · <a href="#rolled-chords">Rolled
+chords</a> · <a href="#tuplets-and-expression">Tuplets and
+expression</a></td>
+</tr>
+<tr>
+<td>Write repeats, polyphony and pedal parts</td>
+<td><a href="#score-file-notation">Score file notation</a></td>
+</tr>
+<tr>
+<td>Try different sounds</td>
+<td><a href="#choose-an-instrument">Choose an instrument</a> · <a
+href="#play-drums">Play drums</a></td>
+</tr>
+<tr>
+<td>Look up a program or drum pad</td>
+<td><a href="#128-gm-instruments">128 GM instruments</a> · <a
+href="#47-percussion-sounds">47 percussion sounds</a></td>
+</tr>
+<tr>
+<td>Write, combine and save parts</td>
+<td><a href="#write-a-short-piano-piece">Write a short piano
+piece</a></td>
+</tr>
+<tr>
+<td>Open a score and hear my edits</td>
+<td><a href="#load-and-update-a-score">Load and update a score</a></td>
+</tr>
+<tr>
+<td>Convert a MusicXML score to SNum or MIDI</td>
+<td><a href="#import-musicxml">Import MusicXML</a></td>
+</tr>
+<tr>
+<td>Create a MIDI file or change key</td>
+<td><a href="#export-midi">Export MIDI</a></td>
+</tr>
+<tr>
+<td>Look up a command or fix a problem</td>
+<td><a href="#command-reference">Command reference</a> · <a
+href="#faq">FAQ</a> · <a
+href="#troubleshooting">Troubleshooting</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-the-player">Start the player</h2>
+<p>Open a terminal in the folder containing the executable. <strong>Run
+the program without arguments to start the interactive player.</strong>
+On macOS or Linux, run:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span></span></code></pre></div>
+<p>If your system can find the program by name, just run
+<code>SimpleNumericMusicalNotion-exe</code>. In Windows PowerShell, if
+the executable is named <code>SimpleNumericMusicalNotion-exe.exe</code>,
+run <code>.\SimpleNumericMusicalNotion-exe.exe</code>.</p>
+<p>When you see <code>snum&gt;</code>, the interactive player is ready.
+<strong>Do not type the prompt itself.</strong> Enter this line and
+press Enter:</p>
+<pre class="text"><code>1 2 3 4 5 6 7 1&#39;</code></pre>
+<p>You should hear a rising scale starting at middle C. Playback needs a
+MIDI output that produces sound, such as a digital keyboard or a
+software synthesizer. If you hear nothing, see <a
+href="#troubleshooting">Troubleshooting</a>. You can write, save and
+export scores without a synthesizer.</p>
+<p><strong>Where do I type each command?</strong> At
+<code>snum&gt;</code>, enter one line at a time to play notes, change
+instruments, save or load a score. Commands starting with
+<code>./SimpleNumericMusicalNotion-exe</code> go in your system
+terminal. Type <code>quit</code> to leave the player first.</p>
+<h2 id="start-with-three-notes">Start with three notes</h2>
+<p>Try each line separately. The defaults are piano, 4/4 time and 120
+beats per minute, so each beat lasts half a second.</p>
+<h3 id="set-the-default-note-length-and-tempo">Set the default note
+length and tempo</h3>
+<pre class="text"><code>meter 3/8
+tempo 90
+1 2 3 | (4 5) 6 7 |</code></pre>
+<p>In <code>3/8</code>, each top-level note is an eighth note, and
+<code>(4 5)</code> splits one eighth note into two sixteenths. Use
+<code>meter 2/2</code> for half notes or <code>meter 4/4</code> for
+quarter notes. The REPL command <code>tempo 90</code> means 90 quarter
+notes per minute: at the same setting, an eighth note in
+<code>3/8</code> lasts half as long as a quarter note in
+<code>4/4</code>.</p>
+<p>Enter <code>meter</code> or <code>tempo</code> on its own to see the
+current setting. These defaults last until you quit and apply to inline
+notes, named parts, and loaded scores. A score's own <code>@meter</code>
+or <code>@tempo</code> takes precedence. In score files,
+<code>@tempo</code> still counts beats in the score's meter. The REPL
+converts its quarter-note tempo to that unit (rounding to a positive
+integer if necessary) and uses the converted value when saving.</p>
+<h3 id="numbers-and-octaves">Numbers and octaves</h3>
+<p><code>1 2 3</code> means do, re, mi. The numbers <code>1</code>
+through <code>7</code> are the white keys from C4 through B4. Separate
+notes with spaces. Extra spaces do not make a note last longer.</p>
+<pre class="text"><code>1 2 3
+1. 2. 3.
+1&#39; 2&#39; 3&#39;</code></pre>
+<p>Put a period <code>.</code> after a number to lower it one octave or
+a straight apostrophe <code>'</code> to raise it one octave. Repeat the
+suffix to go further: <code>1..</code> is two octaves below
+<code>1</code> and <code>1''</code> is two octaves above it.</p>
+<h3 id="flats-and-sharps">Flats and sharps</h3>
+<p>Put <code>b</code> before a number to lower it one semitone or
+<code>#</code> to raise it one semitone. Listen to the middle note
+change from D to D-flat to D-sharp:</p>
+<pre class="text"><code>1 2 3
+1 b2 3
+1 #2 3</code></pre>
+<p>An accidental affects only the next note. In <code>#4 4</code>, the
+second note is F natural. You can also write <code>#4 =4</code> to mark
+the natural explicitly. When combining symbols, put the accidental first
+and the octave last, as in <code>b7.</code> or <code>#4'</code>.</p>
+<h3 id="rhythm-and-chords">Rhythm and chords</h3>
+<table>
+<thead>
+<tr>
+<th>Enter</th>
+<th>Listen for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 2 3 0</code></td>
+<td>Three notes and a rest on beat four</td>
+</tr>
+<tr>
+<td><code>1 2 3 -</code></td>
+<td>The third note lasts two beats without a second attack</td>
+</tr>
+<tr>
+<td><code>1 (2 3) 4 5</code></td>
+<td><code>2</code> and <code>3</code> share beat two equally</td>
+</tr>
+<tr>
+<td><code>1 (2 (3 4)) 5 -</code></td>
+<td>On beat two, <code>2</code> takes half a beat and <code>3</code> and
+<code>4</code> take a quarter each</td>
+</tr>
+<tr>
+<td><code>1 3 5 [135]</code></td>
+<td>Three notes in sequence, then all three together on beat four</td>
+</tr>
+<tr>
+<td><code>4 (4 0) ((4 0) 0) (((4 0) 0) 0)</code></td>
+<td>Four evenly spaced attacks, each note lasting half as long as the
+previous one</td>
+</tr>
+<tr>
+<td><code>1!100 2!60 3%50 4 -</code></td>
+<td>A stronger first note, a softer second note and a third note that
+sounds for half a beat</td>
+</tr>
+</tbody>
+</table>
+<p>Parentheses divide time equally among their contents, so
+<code>(4)</code> lasts just as long as <code>4</code>. Square brackets
+play notes together. <code>[135]</code> and <code>[1 3 5]</code> are the
+same chord.</p>
+<p>Use <code>|</code> to separate measures. Here, <code>5</code> lasts
+two beats in the first measure and the second measure starts with a
+chord:</p>
+<pre class="text"><code>1 (2 3) 5 - | [135] - (3 2) 1 |</code></pre>
+<h3 id="dotted-and-shortened-notes">Dotted and shortened notes</h3>
+<p>In 2/4, play do for a beat and a half, then mi for half a beat:</p>
+<pre class="text"><code>meter 2/4
+1&gt; 3&lt; |</code></pre>
+<p><code>&gt;</code> adds a dot and <code>&lt;</code> halves the
+duration. When combining them, halve first, then dot.</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+<th style="text-align: right;">Duration (beats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td>Unmodified note</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><code>1&gt;</code></td>
+<td>Dotted</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr>
+<td><code>1&gt;&gt;</code></td>
+<td>Double-dotted</td>
+<td style="text-align: right;">1.75</td>
+</tr>
+<tr>
+<td><code>1&lt;</code></td>
+<td>Halved</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;</code></td>
+<td>Halved twice</td>
+<td style="text-align: right;">0.25</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;&lt;</code></td>
+<td>Halved three times</td>
+<td style="text-align: right;">0.125</td>
+</tr>
+<tr>
+<td><code>1&lt;&gt;</code></td>
+<td>Halved, then dotted</td>
+<td style="text-align: right;">0.75</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two ways to write the same rhythm:</strong> Both examples in
+each row sound the same. Option 1 uses parentheses to show how a beat is
+divided. Option 2 marks each note's duration with suffixes, making
+dotted rhythms easier to read.</p>
+<table>
+<thead>
+<tr>
+<th>Option 1</th>
+<th>Option 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1 (- 3)</code></td>
+<td><code>1&gt; 3&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 - - 2)</code></td>
+<td><code>1&lt;&gt; 2&lt;&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 2)</code></td>
+<td><code>1&lt; 2&lt;</code></td>
+</tr>
+<tr>
+<td><code>(1 2 3 4)</code></td>
+<td><code>1&lt;&lt; 2&lt;&lt; 3&lt;&lt; 4&lt;&lt;</code></td>
+</tr>
+<tr>
+<td><code>4 (4 0) ((4 0) 0) (((4 0) 0) 0)</code></td>
+<td><code>4 4&lt; 0&lt; 4&lt;&lt; 0&lt;&gt; 4&lt;&lt;&lt; 0&lt;&gt;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<p>In the last row, the notes start one beat apart and halve in length
+each time. Option 2 fills the rest of each beat with silence. On the
+last beat, <code>4&lt;&lt;&lt;</code> sounds for 1/8 of a beat and
+<code>0&lt;&gt;&gt;</code> rests for 7/8.</p>
+<h4 id="how-many--marks-can-i-use">How many <code>&lt;</code> marks can
+I use?</h4>
+<p>SNum sets no syntax limit. Each <code>&lt;</code> halves the
+duration, but <strong>the attack and release must be at least one tick
+apart</strong> after MIDI export rounds their positions. A tick is the
+smallest time unit in the file. The exporter uses 960 ticks per quarter
+note.</p>
+<p>For a single top-level note at the start of a 4/4 score, with no
+other modifiers:</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th style="text-align: right;">Number of <code>&lt;</code> marks</th>
+<th style="text-align: right;">Written duration</th>
+<th style="text-align: right;">Exact ticks</th>
+<th>MIDI result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1/512 beat</td>
+<td style="text-align: right;">1.875</td>
+<td>2 ticks</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code></td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1/1024 beat</td>
+<td style="text-align: right;">0.9375</td>
+<td>1 tick</td>
+</tr>
+<tr>
+<td><code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code></td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1/2048 beat</td>
+<td style="text-align: right;">0.46875</td>
+<td>Rounds to zero; export fails</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ten is not a universal limit.</strong> The exporter rounds
+the attack and release separately, so the result depends on the starting
+position, meter, grouping and gate. For example,
+<code>1%50&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> also fails
+here. If you see <code>note duration is below MIDI resolution</code>,
+remove a <code>&lt;</code>, lengthen the note or increase its gate
+percentage. Slowing the tempo alone does not add ticks per beat.</p>
+<h3 id="syncopation">Syncopation</h3>
+<table>
+<thead>
+<tr>
+<th>Rhythm</th>
+<th>Option 1: Groups and holds</th>
+<th>Option 2: Duration suffixes</th>
+<th>Note lengths (beats)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two-note syncopation</td>
+<td><code>(1 2) -</code></td>
+<td><code>1&lt; 2&gt;</code></td>
+<td>½, 1½</td>
+</tr>
+<tr>
+<td>Two notes and a rest</td>
+<td><code>(1 2) (- 0)</code></td>
+<td><code>1&lt; 2 0&lt;</code></td>
+<td>½, 1, then ½ rest</td>
+</tr>
+<tr>
+<td>Three notes in one beat</td>
+<td><code>(1 2 - 3)</code></td>
+<td><code>1&lt;&lt; 2&lt; 3&lt;&lt;</code></td>
+<td>¼, ½, ¼</td>
+</tr>
+<tr>
+<td>Three notes in two beats</td>
+<td><code>(1 2) (- 3)</code></td>
+<td><code>1&lt; 2 3&lt;</code></td>
+<td>½, 1, ½</td>
+</tr>
+<tr>
+<td>Four notes with consecutive syncopations</td>
+<td><code>(1 2) (- 3) (- 4)</code></td>
+<td><code>1&lt; 2 3 4&lt;</code></td>
+<td>½, 1, 1, ½</td>
+</tr>
+</tbody>
+</table>
+<p>Tap two beats and count “one and two and.” Each syllable lasts half a
+beat. In all three examples below, play <code>2</code> on the first
+“and” and <strong>hold it as you count “two” without striking it
+again</strong>. Only the last half beat changes:</p>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th>One</th>
+<th>And</th>
+<th>Two</th>
+<th>And</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two notes: <code>(1 2) -</code></td>
+<td>Play <code>1</code></td>
+<td>Play <code>2</code></td>
+<td>Hold <code>2</code></td>
+<td>Hold <code>2</code></td>
+</tr>
+<tr>
+<td>Two notes and a rest: <code>(1 2) (- 0)</code></td>
+<td>Play <code>1</code></td>
+<td>Play <code>2</code></td>
+<td>Hold <code>2</code></td>
+<td>Rest</td>
+</tr>
+<tr>
+<td>Three notes: <code>(1 2) (- 3)</code></td>
+<td>Play <code>1</code></td>
+<td>Play <code>2</code></td>
+<td>Hold <code>2</code></td>
+<td>Play <code>3</code></td>
+</tr>
+</tbody>
+</table>
+<p>Try each line in the player. The first uses two notes per pattern.
+The second fills the rest with a third note. The third plays the
+three-note pattern twice as fast:</p>
+<pre class="text"><code>(1 2) (- 0) (3 4) (- 0) |
+(1 2) (- 3) (3 4) (- 5) |
+(1 2 - 3) (3 4 - 5) (1 2 - 3) (3 4 - 5) |</code></pre>
+<p>You can also tie adjacent notes of the same pitch with
+<code>~</code>. <code>(1 2~) (2 3)</code> sounds like
+<code>(1 2) (- 3)</code>. Remove the tie and play
+<code>(1 2) (2 3)</code> to hear <code>2</code> struck again on beat
+two.</p>
+<p><strong>Four notes with two consecutive syncopations.</strong> Extend
+the three-note pattern by holding <code>3</code> across the next beat,
+just as you held <code>2</code>, then play <code>4</code>. Tap along and
+count “one and two and three and”:</p>
+<table>
+<thead>
+<tr>
+<th>Count</th>
+<th>One</th>
+<th>And</th>
+<th>Two</th>
+<th>And</th>
+<th>Three</th>
+<th>And</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(1 2) (- 3) (- 4)</code></td>
+<td>Play <code>1</code></td>
+<td>Play <code>2</code></td>
+<td>Hold <code>2</code></td>
+<td>Play <code>3</code></td>
+<td>Hold <code>3</code></td>
+<td>Play <code>4</code></td>
+</tr>
+</tbody>
+</table>
+<p>No new note starts on beats two or three. Four-note syncopation need
+not follow a short–long–long–short pattern. Try each row in the player.
+<strong>Note lengths follow the order <code>1</code>, <code>2</code>,
+<code>3</code>, <code>4</code>.</strong> Rests count toward the total
+only.</p>
+<table>
+<thead>
+<tr>
+<th>Variation</th>
+<th>Option 1: Groups and holds</th>
+<th>Option 2: Duration suffixes</th>
+<th>Note lengths (beats)</th>
+<th>Total beats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fit the pattern into one beat</td>
+<td><code>(1 2 - 3 - 4 - -)</code></td>
+<td><code>1&lt;&lt;&lt; 2&lt;&lt; 3&lt;&lt; 4&lt;&lt;&gt;</code></td>
+<td>⅛, ¼, ¼, ⅜</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Stretch it over two beats</td>
+<td><code>(1 2 - 3) (- 4 - -)</code></td>
+<td><code>1&lt;&lt; 2&lt; 3&lt; 4&lt;&gt;</code></td>
+<td>¼, ½, ½, ¾</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Short–long–long–short</td>
+<td><code>(1 2) (- 3) (- 4)</code></td>
+<td><code>1&lt; 2 3 4&lt;</code></td>
+<td>½, 1, 1, ½</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Four equal notes</td>
+<td><code>(1 - - 2) (- - 3 -) (- 4 - -)</code></td>
+<td><code>1&lt;&gt; 2&lt;&gt; 3&lt;&gt; 4&lt;&gt;</code></td>
+<td>¾, ¾, ¾, ¾</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Rest on beat four</td>
+<td><code>(1 2) (- 3) (- 4) 0</code></td>
+<td><code>1&lt; 2 3 4&lt; 0</code></td>
+<td>½, 1, 1, ½</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Hold the last note to the end of the bar</td>
+<td><code>(1 2) (- 3) (- 4) -</code></td>
+<td><code>1&lt; 2 3 4&gt;</code></td>
+<td>½, 1, 1, 1½</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Return to the beat on four</td>
+<td><code>(1 2) (- 3) - 4</code></td>
+<td><code>1&lt; 2 3&gt; 4</code></td>
+<td>½, 1, 1½, 1</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Rest half a beat, then start every note off the beat</td>
+<td><code>(0 1) (- 2) (- 3) (- 4)</code></td>
+<td><code>0&lt; 1 2 3 4&lt;</code></td>
+<td>1, 1, 1, ½</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Compare the two three-beat patterns.</strong> Tap three
+steady beats per measure and listen for the second and third notes. In
+the first measure, <code>2</code> starts halfway through beat one. In
+the second, it starts three quarters of the way through that beat.</p>
+<pre class="text"><code>(1 2) (- 3) (- 4) | (1 - - 2) (- - 3 -) (- 4 - -) |
+1&lt; 2 3 4&lt; | 1&lt;&gt; 2&lt;&gt; 3&lt;&gt; 4&lt;&gt; |</code></pre>
+<p><strong>Syncopation across a barline.</strong> Start <code>4</code>
+halfway through beat four and use <code>~</code> to tie it into the next
+measure. Sustain <code>4</code> throughout beat one of the new measure,
+then play <code>5</code> on beat two.</p>
+<pre class="text"><code>(0 1) (- 2) (- 3) (- 4~) | 4 5 6 1&#39; |
+0&lt; 1 2 3 4&lt;~ | 4 5 6 1&#39; |</code></pre>
+<h3 id="playing-early-or-late">Playing early or late</h3>
+<p>Append <code>@+milliseconds</code> to delay a note or chord, or
+<code>@-milliseconds</code> to play it early. Both attack and release
+move together. <strong>The duration and the timing of later notes stay
+unchanged.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2@+30</code></td>
+<td>Play 30 ms late</td>
+</tr>
+<tr>
+<td><code>2@-30</code></td>
+<td>Play 30 ms early</td>
+</tr>
+<tr>
+<td><code>2-</code></td>
+<td>Hold for one extra beat without starting early</td>
+</tr>
+<tr>
+<td><code>2@-30-</code></td>
+<td>Play 30 ms early and hold for one extra beat</td>
+</tr>
+<tr>
+<td><code>[135]@+40</code></td>
+<td>Delay the entire chord by 40 ms</td>
+</tr>
+<tr>
+<td><code>2!85%90@-20</code></td>
+<td>Play 20 ms early at velocity 85 with a 90% gate</td>
+</tr>
+<tr>
+<td><code>2@+5%</code></td>
+<td>Play 5% of a beat late</td>
+</tr>
+<tr>
+<td><code>2@-5%</code></td>
+<td>Play 5% of a beat early</td>
+</tr>
+<tr>
+<td><code>2%90@+5%</code></td>
+<td>Play 5% of a beat late with a 90% gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>3-5</code> and <code>3@-5</code> are
+different.</strong> <code>3-5</code> means <code>3- 5</code>: hold
+<code>3</code> for two beats, then play <code>5</code> for one beat.
+<code>3@-5</code> plays just <code>3</code>, 5 ms early. Try
+<code>0 3@-5</code> in the REPL so the attack does not precede the start
+of the score.</p>
+<p><strong>The position of <code>%</code> matters:</strong>
+<code>%90</code> sets the gate; <code>@+5%</code> or <code>@-5%</code>
+shifts the attack. The percentage uses one beat at the original onset
+tempo, not the note's duration. At 120 BPM, both <code>2@+5%</code> and
+the half-beat <code>2@+5%&lt;</code> start 25 ms late. Use one offset
+per attack, in whole milliseconds or whole percentages.</p>
+<p>As tempo changes, <code>@+30</code> stays at 30 ms while
+<code>@+5%</code> scales with the length of one beat:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Tempo</th>
+<th style="text-align: right;"><code>@+30</code></th>
+<th style="text-align: right;"><code>@+5%</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">60 BPM</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: right;">50 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">120 BPM</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: right;">25 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">240 BPM</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: right;">12.5 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Enter <code>tempo 120</code> at <code>snum&gt;</code>, then try:</p>
+<pre class="text"><code>1 2@+30 3@-20 4 |</code></pre>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th style="text-align: right;">Attack</th>
+<th style="text-align: right;">Release</th>
+<th style="text-align: right;">Duration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1</code></td>
+<td style="text-align: right;">0 ms</td>
+<td style="text-align: right;">500 ms</td>
+<td style="text-align: right;">500 ms</td>
+</tr>
+<tr>
+<td><code>2@+30</code></td>
+<td style="text-align: right;">530 ms</td>
+<td style="text-align: right;">1030 ms</td>
+<td style="text-align: right;">500 ms</td>
+</tr>
+<tr>
+<td><code>3@-20</code></td>
+<td style="text-align: right;">980 ms</td>
+<td style="text-align: right;">1480 ms</td>
+<td style="text-align: right;">500 ms</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td style="text-align: right;">1500 ms</td>
+<td style="text-align: right;">2000 ms</td>
+<td style="text-align: right;">500 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Here <code>2</code> and <code>3</code> overlap by 50 ms. To let the
+right hand enter a little late while the left hand keeps the beat,
+try:</p>
+<pre class="text"><code>let rh = [35]@+25 6@-10 5 3@+15
+let lh = 1. 5. 1 5.
+play [rh, lh]</code></pre>
+<p>An attack cannot precede the start of the score. Repeating the same
+key on the same channel clips an overlap. Pedals can still sustain the
+sound, and MIDI export rounds times to ticks.</p>
+<h3 id="slides">Slides</h3>
+<p>Enter <code>instrument violin</code> and try
+<code>1&amp;200&amp;5 5&amp;25%&amp;1</code>. Each pair lasts two beats
+with one attack. Slide from <code>1</code> to <code>5</code> over the
+last 200 ms of beat one and hold <code>5</code> for beat two. The next
+pair slides down over 25% of a beat. <code>1&amp;5</code> defaults to 80
+ms, shortened to fit. <code>(1&amp;5)</code> fits both notes into one
+beat.</p>
+<p>Explicit slides must fit the first note. Vibrato can run over a
+slide. Other notes on the channel must not overlap the bend or
+destination; use a separate voice. The synth must support MIDI pitch
+bend sensitivity (RPN 0).</p>
+<h3 id="switching-technique-in-one-part">Switching technique in one
+part</h3>
+<pre class="text"><code>@voice v: inst=violin
+art.v: arco - pizz - | trem - spic arco |
+v:     6    - 3    6 | 7    - 6    5    |</code></pre>
+<p><code>arco</code> restores the original program. <code>pizz</code>
+suspends vibrato and selects GM Pizzicato Strings; <code>trem</code>
+selects Tremolo Strings. Both are ensemble sounds. <code>spic</code>
+approximates spiccato with the original program and a 42% gate unless
+<code>%</code> overrides it. Program changes affect new attacks without
+retriggering held notes. <code>-</code> holds, <code>=</code>
+inherits.</p>
+<h3 id="vibrato">Vibrato</h3>
+<pre class="text"><code>@voice v: inst=violin, vibrato=5.5/18/120
+vib.v: 0 10~24 - 24~0 |
+v:     6 -     - -    |</code></pre>
+<p><code>5.5/18/120</code> means 5.5 Hz, ±18 cents and 120 ms delay per
+attack. A track alone defaults to 5.5 Hz, zero depth and no delay. Set
+0–100 cents, <code>0</code> to stop, <code>-</code> to continue or
+<code>=</code> to inherit. Chord members share vibrato; each attack
+restarts it.</p>
+<h3 id="legato">Legato</h3>
+<p>Start a phrase with <code>/</code> and end it with <code>\</code>.
+Adjacent notes overlap slightly without merging attacks as a tie
+(<code>~</code>) would.</p>
+<pre class="text"><code>@legato: 25
+
+rh: /1 2 3 4 | 5 4 3 2\ | /(1 2) {4}3 2 1\ |</code></pre>
+<p><code>@legato</code> sets the overlap in milliseconds (default 25; 0
+disables it). Fast notes use less overlap. Repeated keys and phrase
+endings lift slightly early. Rests stay clear, explicit <code>%</code>
+gates take priority, and unmarked passages are unchanged. Attach markers
+directly to events. Phrases can cross bars and systems but cannot nest
+or switch <code>//</code> lanes.</p>
+<p>Use <code>%</code> to adjust the release without moving the next
+attack. At 120 BPM, assume one beat (500 ms) per note, different
+adjacent pitches and no pedal:</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th style="text-align: right;">Sounding duration</th>
+<th>Transition to the next note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%50</code></td>
+<td style="text-align: right;">250 ms</td>
+<td>250 ms gap</td>
+</tr>
+<tr>
+<td><code>%90</code></td>
+<td style="text-align: right;">450 ms</td>
+<td>50 ms gap</td>
+</tr>
+<tr>
+<td><code>%100</code></td>
+<td style="text-align: right;">500 ms</td>
+<td>No gap or overlap</td>
+</tr>
+<tr>
+<td><code>%105</code></td>
+<td style="text-align: right;">525 ms</td>
+<td>25 ms overlap</td>
+</tr>
+<tr>
+<td><code>%110</code></td>
+<td style="text-align: right;">550 ms</td>
+<td>50 ms overlap</td>
+</tr>
+</tbody>
+</table>
+<p>At <code>snum&gt;</code> paste the entire <code>rh:</code> line above
+or omit the label. Each of these lines plays independently:</p>
+<pre class="text"><code>/1 2 3 4 | 5 4 3 2\ |
+rh: /(1 2) {4}3 2 1\ |
+play &quot;@legato: 35\nrh: /1 2 3 4\&quot;</code></pre>
+<p>Quoted <code>play</code> and <code>let</code> scores accept both
+<code>\</code> and <code>\\</code> at a phrase ending. Immediately
+before a line break, use <code>\\\n</code> (<code>\\</code> ends the
+phrase, <code>\n</code> starts the next line).</p>
+<h3 id="ornaments">Ornaments</h3>
+<p>Write individual notes inside braces, separated by spaces. The note
+or chord immediately after <code>}</code> is the principal. Try any row
+at <code>snum&gt;</code>. By default, the ornament starts on the beat
+and shares one beat with the principal.</p>
+<table>
+<thead>
+<tr>
+<th>Ornament</th>
+<th>SNum notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short grace note 短倚音</td>
+<td><code>{2}3</code></td>
+</tr>
+<tr>
+<td>Long grace note 长倚音</td>
+<td><code>{1/2:2}3</code></td>
+</tr>
+<tr>
+<td>Upper mordent 上波音</td>
+<td><code>{3 4}3</code></td>
+</tr>
+<tr>
+<td>Lower mordent 下波音</td>
+<td><code>{3 2}3</code></td>
+</tr>
+<tr>
+<td>Turn 回音</td>
+<td><code>{4 3 2}3</code></td>
+</tr>
+<tr>
+<td>Inverted turn 逆回音</td>
+<td><code>{2 3 4}3</code></td>
+</tr>
+<tr>
+<td>Chromatic ornament 半音装饰音</td>
+<td><code>{#4 5 #4}5</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="how-to-read-1223">How to read <code>{1/2:2}3</code></h4>
+<p><code>1/2</code> gives the <strong>whole grace group</strong> half
+the current slot. The colon separates the fraction from the notes.
+<code>2</code> is the grace note and <code>3</code> outside the braces
+is the principal. <code>{1/2:2}</code> alone is incomplete. The fraction
+is neither a fixed number of beats nor an allowance for each grace
+note.</p>
+<p>At 120 BPM, each example takes one beat (500 ms):</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Grace timing</th>
+<th>Principal onset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{1/2:2}3</code></td>
+<td><code>2</code> takes 250 ms</td>
+<td><code>3</code> at 250 ms</td>
+</tr>
+<tr>
+<td><code>{1/2:1 2}3</code></td>
+<td><code>1</code> and <code>2</code> take 125 ms each</td>
+<td><code>3</code> still at 250 ms</td>
+</tr>
+<tr>
+<td><code>{1/4:1 2}3</code></td>
+<td><code>1</code> and <code>2</code> take 62.5 ms each</td>
+<td><code>3</code> at 125 ms</td>
+</tr>
+<tr>
+<td><code>(5 {1/2:2}3)</code></td>
+<td><code>5</code> takes half a beat; <code>2</code> takes half of the
+remaining half, or 125 ms</td>
+<td><code>3</code> at 375 ms</td>
+</tr>
+</tbody>
+</table>
+<h4 id="how-to-control-each-grace-note-separately">How to control each
+grace note separately</h4>
+<p><strong>To change only the release</strong>, put <code>%</code> after
+each pitch. In <code>{1/2:1%50 2%100}3</code>, each grace note gets 125
+ms. <code>1</code> sounds for 62.5 ms, leaving a gap. <code>2</code>
+still starts at 125 ms and sounds for 125 ms. <code>3</code> still
+starts at 250 ms.</p>
+<p><strong>To move the second attack</strong>, use an ordinary rhythm
+group instead. Braces only allow equal subdivisions. Set
+<code>tempo 60</code> and try these lines separately:</p>
+<pre class="text"><code>{1/2:1 2}3
+((1 2 -) 3)
+((1 - 2) 3)</code></pre>
+<p><code>3</code> always starts halfway through the beat. In the first
+line, <code>1</code> and <code>2</code> each take ¼ beat. In the second,
+<code>(1 2 -)</code> divides the first half into thirds. The hold
+extends <code>2</code>, so <code>1</code> takes ⅙ beat and
+<code>2</code> takes ⅓ beat. The third line reverses those lengths.
+Ordinary groups do not apply <code>@gracevol</code>; try
+<code>((1!55 2!60 -) 3!80)</code> for softer opening notes.</p>
+<h4 id="where-does-the-grace-time-come-from">Where does the grace time
+come from?</h4>
+<p>Listen for whether <code>3</code> starts <strong>after</strong> or
+<strong>on</strong> beat two:</p>
+<pre class="text"><code>1 {1/4:2}3 5 - |
+1 {1/4:2}&gt;3 5 - |</code></pre>
+<p>The first line gives <code>2</code> the first ¼ of beat two, leaving
+¾ for <code>3</code>. In the second, <code>}&gt;</code> borrows time
+from the preceding note or rest without using it up. You can borrow
+across a barline, as in <code>1 - | {1/1:5 6}&gt;7 - |</code>. Only
+before-beat ornaments allow <code>1/1</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>What you hear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{3 4}*4:3</code></td>
+<td>Play <code>3 4</code> four times within the grace interval, then
+land on <code>3</code>. The colon separates the count from the
+principal.</td>
+</tr>
+<tr>
+<td><code>(3 4)*4</code></td>
+<td>A measured trill filling the whole beat: four pairs, eight notes in
+all.</td>
+</tr>
+</tbody>
+</table>
+<p>Set <code>@grace: 1/4</code> in the header to give the entire
+ornament a quarter of its slot, shared equally among its notes. The
+fraction must be greater than zero and less than one. A local fraction
+such as <code>{1/2:2}3</code> takes priority. With neither setting, the
+player allocates ¼ to ½ of the slot based on tempo and note count.
+<code>@gracevol: 75</code> sets the default grace velocity to 75% of the
+principal's velocity (range 1–100). You can also adjust individual
+notes: <code>{5!45 6%85}7!80</code>.</p>
+<h3 id="rolled-chords">Rolled chords</h3>
+<p>Put <code>&gt;</code> or <code>&lt;</code> <strong>before</strong> a
+chord to stagger its attacks. Direction follows the sounding pitches,
+not the written order. Both <code>&gt;[531]</code> and
+<code>&gt;[135]</code> play <code>1 → 3 → 5</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Effect</th>
+<th>Time between attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[135]</code></td>
+<td>All notes together</td>
+<td>0 ms</td>
+</tr>
+<tr>
+<td><code>&gt;[135]</code></td>
+<td>Ascending roll, <code>1 → 3 → 5</code></td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td><code>&lt;[135]</code></td>
+<td>Descending roll, <code>5 → 3 → 1</code></td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td><code>&gt;20[135]</code></td>
+<td>Ascending roll</td>
+<td>20 ms</td>
+</tr>
+<tr>
+<td><code>&lt;20[135]</code></td>
+<td>Descending roll</td>
+<td>20 ms</td>
+</tr>
+</tbody>
+</table>
+<p>Try this line at <code>snum&gt;</code> to compare simultaneous,
+ascending and descending attacks:</p>
+<pre class="text"><code>[135] &gt;[135] &lt;[135] 0 | &gt;20[135] &lt;20[135] &gt;80[135] &lt;80[135] |</code></pre>
+<p>Automatic spacing is one quarter of the chord's duration divided by
+its note count. To specify a fixed interval, write a positive integer in
+milliseconds with no space before <code>[</code>. In
+<code>&lt;20[135]</code>, the notes start at 0, 20 and 40 ms. By default
+they end together without delaying the next event. If the last attack
+would fall at or after the chord's end, reduce the interval or lengthen
+the chord.</p>
+<p><strong>The prefix sets direction; the suffix sets duration.</strong>
+<code>&gt;[135]&gt;</code> rolls upward over a dotted 1½-beat chord.
+<code>&lt;20[135]&lt;</code> rolls downward over half a beat, still with
+20 ms between attacks.</p>
+<h3 id="tuplets-and-expression">Tuplets and expression</h3>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(1 2 3)</code>, <code>(1 2 3)t</code>, <code>(1 2 3)3</code>,
+<code>(1 2 3)3:2</code></td>
+<td>All divide a beat into thirds. <code>t</code> requires three direct
+children. In <code>m</code> or <code>m:n</code>, <code>m</code> must
+match the child count and <code>n</code> must be positive. The label
+does not rescale the group.</td>
+</tr>
+<tr>
+<td><code>(1 2)*3</code></td>
+<td>Play <code>1 2</code> three times within one group. For groups and
+ornaments, <code>*N</code> specifies the total number of plays
+(1–1024).</td>
+</tr>
+<tr>
+<td><code>5--</code>, <code>5 - -</code></td>
+<td>Both last three beats. <code>-</code> adds one local unit;
+<code>~</code> joins adjacent identical pitches or chords without taking
+time itself.</td>
+</tr>
+<tr>
+<td><code>1!100</code>, <code>[135]!65</code></td>
+<td><code>!1</code> through <code>!127</code> set attack velocity. Put
+the marking after <code>]</code> for a chord.</td>
+</tr>
+<tr>
+<td><code>1%85 2%105 3</code></td>
+<td><code>%1</code> through <code>%200</code> set sounding time (default
+<code>%100</code>). <code>%85</code> leaves a gap; <code>%105</code>
+allows overlap. Neither moves the next attack.</td>
+</tr>
+</tbody>
+</table>
+<p>Write modifiers in this order: pitch and octave, velocity, gate,
+timing offset, halves, dots, then holds or ties. For example:
+<code>#4'!80%90@-20&lt;&gt;</code>. Mark velocity, gate and offset only
+on the first attack of a tie. Gate applies after holds and ties have
+been combined, then the offset shifts both endpoints. <code>%50</code>
+ends the sound early; <code>&lt;</code> also brings the next note
+forward.</p>
+<h2 id="choose-an-instrument">Choose an instrument</h2>
+<p>Look up a sound in the <a href="#128-gm-instruments">instrument
+table</a>, then select it by number, English name or Chinese name.</p>
+<pre class="text"><code>list instruments
+instrument violin
+1 (2 3) 5 -
+instrument
+instrument default</code></pre>
+<p><code>list instruments</code> shows all 128 General MIDI (GM) program
+numbers and English names. <code>instrument violin</code>,
+<code>instrument 小提琴</code> and <code>instrument 40</code> select the
+same sound. Type <code>instrument</code> alone to check the current
+setting.</p>
+<p>Choosing a melodic instrument changes all melodic parts in snippets
+and loaded scores during playback. Drums and pedal controls stay
+unchanged. <code>instrument default</code> restores the score's own
+instruments, or piano for a plain line of notes.</p>
+<p>For the full list of English names, Chinese names and aliases, run
+this in the <strong>system terminal</strong>:</p>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">--list-instruments</span></span></code></pre></div>
+<h2 id="play-drums">Play drums</h2>
+<p>The <a href="#47-percussion-sounds">percussion table</a> shows how to
+select each sound in the player and in score files.</p>
+<p>At <code>snum&gt;</code>, enter:</p>
+<pre class="text"><code>instrument drum
+1 2 1 2
+([13] 3) ([23] 3) ([13] 3) ([23] 3)</code></pre>
+<p>Listen for the kick and snare alternating, then the added hi-hat.
+<code>[13]</code> plays kick and closed hi-hat together.
+<code>[23]</code> plays snare and closed hi-hat together.</p>
+<table>
+<thead>
+<tr>
+<th>Number</th>
+<th><code>0</code></th>
+<th><code>1</code></th>
+<th><code>2</code></th>
+<th><code>3</code></th>
+<th><code>4</code></th>
+<th><code>5</code></th>
+<th><code>6</code></th>
+<th><code>7</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound</td>
+<td>Rest</td>
+<td>Kick</td>
+<td>Snare</td>
+<td>Closed hi-hat</td>
+<td>Crash</td>
+<td>Ride</td>
+<td>Open hi-hat</td>
+<td>Low tom</td>
+</tr>
+</tbody>
+</table>
+<p>In drum mode, <code>.</code> and <code>'</code> select different
+sounds. For example, <code>1.</code> is acoustic bass drum,
+<code>1'</code> is pedal hi-hat and <code>1''</code> is cowbell. Use
+<code>list drum</code> to see all 47 sounds. Try this groove with a
+descending four-tom fill on the last beat:</p>
+<pre class="text"><code>list drum
+([1. 7&#39;] 3) ([2 2...] 3) ([1 1&#39;&#39;] 6) (6. 5. 4. 2.) |
+instrument default</code></pre>
+<p><code>instrument drums</code> and <code>instrument 架子鼓</code> also
+select drum mode. The mode affects only unlabelled notation you type
+directly. It does not turn named <code>let</code> parts or loaded files
+into drum tracks. To include drums in a saved composition, see <a
+href="#put-instruments-and-drums-in-a-file">Put instruments and drums in
+a file</a>.</p>
+<h2 id="write-a-short-piano-piece">Write a short piano piece</h2>
+<h3 id="step-1-write-the-hands-and-pedal-separately">Step 1: Write the
+hands and pedal separately</h3>
+<pre class="text"><code>let lh = 1. - 5. - | 1. - - - |
+let rh = 1 (2 3) 5 - | [135] - (3 2) 1 |
+let ped = ^ - - _ | ^ - - _ |</code></pre>
+<p><code>let</code> remembers a part without playing it. <code>lh</code>
+is the left hand, <code>rh</code> the right hand and <code>ped</code>
+the sustain pedal. On the pedal track, <code>^</code> presses the pedal,
+<code>-</code> keeps its current position and <code>_</code> releases
+it. Both hands start in the same register, so use <code>.</code> for
+lower bass notes.</p>
+<h3 id="step-2-listen-separately-then-together">Step 2: Listen
+separately, then together</h3>
+<pre class="text"><code>play lh
+play rh
+play [lh, rh]
+play [lh, rh, ped]</code></pre>
+<p><code>play lh</code> and <code>play [lh]</code> do the same thing.
+Parts in a list start together. They must have the same number of
+measures, with matching beat counts in corresponding measures. Each part
+here has two measures of four beats each.</p>
+<p>To change the right hand, redefine just <code>rh</code>. The left
+hand and pedal stay as they were:</p>
+<pre class="text"><code>let rh = 3 (4 5) 6 - | [135] - (2 3) 1 |
+play [lh, rh, ped]</code></pre>
+<h3 id="step-3-save-your-work">Step 3: Save your work</h3>
+<pre class="text"><code>save music.snum [lh, rh, ped]</code></pre>
+<p>When you see <code>Saved music.snum.</code>, look in the folder where
+you started the player. Open the file in a text editor to see the three
+aligned parts. To save just the right hand, use
+<code>save "right hand.snum" [rh]</code>.</p>
+<p><strong>Saving replaces an existing file with the same name.</strong>
+If a part is undefined or the beat counts do not match, the player
+reports the error and leaves the old file intact. <code>save</code> does
+not store temporary instrument overrides or automatically load the new
+file.</p>
+<p>You can also define several parts on one line by separating
+<code>let</code> commands with semicolons:</p>
+<pre class="text"><code>let lh = 1. -; let rh = &quot;3 5&quot;; let ped = ^ _
+play [lh, rh, ped]</code></pre>
+<p>Definitions last only for the current session. Save before quitting.
+Playing a snippet directly does not create a named part you can
+save.</p>
+<h3 id="assign-and-save-an-instrument-for-each-part">Assign and save an
+instrument for each part</h3>
+<p><code>instrument</code> is a temporary playback setting. To keep the
+instrumentation in your score, put <code>@voice</code> inside the quoted
+<code>let</code> value and use <code>\n</code> before the notes. Enter
+each command on one line:</p>
+<pre class="text"><code>instrument default
+let v = &quot;@tempo: 96\n@voice v: inst=violin, vol=88\nv: 1 2 3 4&quot;
+let p = &quot;@voice p: inst=piano, vol=72\np: [135] - [246] -&quot;
+play v
+play [v, p]
+save duet.snum [v, p]
+load duet.snum
+play</code></pre>
+<p><code>save</code> collects the declarations first, then writes tracks
+in list order. Open <code>duet.snum</code> to see the tempo, instruments
+and velocities:</p>
+<pre class="snum"><code>@tempo: 96
+@voice v: inst=violin, vol=88
+@voice p: inst=piano, vol=72
+
+v: 1       2 3       4 |
+p: [1 3 5] - [2 4 6] - |</code></pre>
+<p>If a variable declares only one voice, you can omit the track label,
+as in <code>let v = "@voice v: inst=violin\n1 2 3 4"</code>. Global
+settings such as tempo apply to the whole ensemble. Identical
+declarations appear only once. Conflicting tempos or definitions of the
+same voice prevent playback and saving, leaving any existing file
+intact.</p>
+<h2 id="load-and-update-a-score">Load and update a score</h2>
+<p>At <code>snum&gt;</code>, enter:</p>
+<pre class="text"><code>load music.snum
+play</code></pre>
+<p><code>load</code> reads and checks the score. Type <code>play</code>
+alone to hear it. Use double quotes around paths with spaces, such as
+<code>load "My Songs/music.snum"</code>. Relative paths start from the
+folder where you launched the player.</p>
+<p>Use <code>playFrom 12</code> to start at the first occurrence of
+written measure 12 and play to the end. Count from 1, including a
+pickup, without renumbering repeated measures. Playback follows
+subsequent repeats and preserves tempo, dynamics, pedals and notes held
+across the boundary. <code>play</code> still starts from the
+beginning.</p>
+<p>After editing and saving the file in a text editor, return to the
+player:</p>
+<pre class="text"><code>reload
+play</code></pre>
+<p><code>reload</code> reads the last successfully loaded file again and
+keeps your current instrument setting. If reading or validation fails,
+you can still play the previous version. Neither <code>load</code> nor
+<code>reload</code> creates <code>let</code> variables from the file's
+tracks.</p>
+<h3 id="put-instruments-and-drums-in-a-file">Put instruments and drums
+in a file</h3>
+<p>To keep the instrumentation when you share a piece, save the
+following as a UTF-8 plain-text file named <code>band.snum</code>. This
+is <strong>file content</strong>, not a sequence of player commands.</p>
+<pre class="snum"><code>@meter: 4/4
+@tempo: 96
+@voice melody: inst=violin
+@voice bass: inst=electric_bass, oct=-2
+@voice drum: type=perc, map={1:kick, 2:snare, 3:hihat}
+
+melody: 1 (2 3) 5 - |
+bass:   1 - 5 - |
+drum:   ([13] 3) ([23] 3) ([13] 3) ([23] 3) |</code></pre>
+<p>In the player, enter <code>instrument default</code>,
+<code>load band.snum</code> and <code>play</code> on separate lines.
+<code>@tempo: 96</code> means 96 beats per minute. A drum track in a
+file uses the digits in its <code>map</code>, not the interactive drum
+kit's octave suffixes.</p>
+<h2 id="score-file-notation">Score file notation</h2>
+<h3 id="shaping-dynamics">Shaping dynamics</h3>
+<pre class="text"><code>@voice rh: vol=90
+@voice lh: vol=60
+
+rh:     1     2 3 4 | 5   4 3 2!85 |
+lh:     1.    - 5. - | 1.  - 5. -   |
+dyn:    p~mf  - - - | 105 - = -   |
+dyn.lh: mp    - - - | =   - - -   |</code></pre>
+<p>The right hand crescendos over four beats while the left stays at
+<code>mp</code>. At bar two, <code>=</code> returns the left hand to
+global dynamics. The global <code>=</code> on beat three restores each
+voice's default velocity. The last <code>2!85</code> always attacks at
+85.</p>
+<table>
+<thead>
+<tr>
+<th>Mark</th>
+<th>ppp</th>
+<th>pp</th>
+<th>p</th>
+<th>mp</th>
+<th>mf</th>
+<th>f</th>
+<th>ff</th>
+<th>fff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Value</td>
+<td>24</td>
+<td>36</td>
+<td>54</td>
+<td>72</td>
+<td>90</td>
+<td>105</td>
+<td>116</td>
+<td>127</td>
+</tr>
+</tbody>
+</table>
+<p>Mix numbers <code>1</code>–<code>127</code> and marks freely. For
+piano, <code>mf</code> preserves velocity and <code>p</code> scales new
+attacks to 60%. Bowed strings and winds use continuous MIDI CC11
+instead. <code>vol</code> or <code>!</code> sets attack velocity without
+double scaling. Try a swell on a single bow:</p>
+<pre class="text"><code>@voice v: inst=violin
+dyn.v: 40~100 - 100~40 - |
+v:     1!85   - -      - |</code></pre>
+<p>Try this in the REPL:</p>
+<pre class="text"><code>let rh = 1 2 3 4
+let lh = 1. - 5. -
+let dyn = pp~ff - - -
+let dyn.lh = p - - -
+play [rh, lh, dyn, dyn.lh]</code></pre>
+<h3 id="slowing-down-speeding-up-and-returning-to-tempo">Slowing down,
+speeding up and returning to tempo</h3>
+<pre class="text"><code>@meter: 3/8
+@tempo: 144
+rh:    3       2 1 | 5  - - | 1 2 3 |
+tempo: 144~120 - - | 96 - - | = - - |</code></pre>
+<p>Slow from 144 to 120 over three beats, switch immediately to 96 in
+bar two, then use <code>=</code> to restore 144 in bar three. Reverse
+the ramp (<code>120~144 - -</code>) to speed up. A <code>-</code>
+extends an immediately preceding ramp; otherwise it holds the current
+tempo. A system without a tempo track keeps the previous ending
+tempo.</p>
+<p>The global <code>tempo:</code> row needs no declaration. Align its
+bars with the other tracks. Like <code>@tempo</code>, it counts meter
+beats: 144 eighth notes per minute here equals the REPL command
+<code>tempo 72</code>. In the REPL, use
+<code>let tempo = 144~120 - -</code> and <code>play [rh, tempo]</code>
+with a matching three-beat melody.</p>
+<h3 id="headers-voices-and-sustain">Headers, voices and sustain</h3>
+<p>Put declarations before the first track. <code>@key: Am</code> labels
+the key without changing the pitches. Other examples include
+<code>C</code>, <code>Bb</code> and <code>F#m</code>. The defaults are
+<code>@key: C</code>, <code>@meter: 4/4</code> and
+<code>@tempo: 120</code>. A line beginning with <code>#</code> is a
+comment; <code>#4</code> inside a track is still F-sharp.</p>
+<pre class="snum"><code>@key: Am
+@meter: 3/4
+@tempo: 90
+@voice right: inst=piano, vol=85, pan=15
+@voice left: inst=piano, oct=-1, vol=65, pan=-15
+@voice sustain: type=pedal, bind=right,left
+
+# Only the left hand plays in the first system
+left: 6 3 6 |
+
+right.1:  3&#39; 2&#39; 1&#39; |
+right.2:  6 - - |
+left:     6 3 6 |
+sustain:  ^96 ^72 (^48 _) |</code></pre>
+<ul>
+<li>Voice IDs are case-sensitive. Start with an ASCII letter or
+<code>_</code>; digits are also allowed after the first character.
+<code>right.1</code> and <code>right.2</code> inherit the settings of
+<code>right</code>, play independently and share its pedal.</li>
+<li>Without <code>@voice</code>, you get <code>rh</code>,
+<code>lh</code> and a <code>ped</code> track controlling both hands.
+Explicit declarations disable these presets. An undeclared voice
+produces a warning and defaults to piano.</li>
+<li>Blank lines separate systems. Write each track once per system, with
+matching measure counts and durations. Omitted tracks rest. A pickup can
+be shorter than a full bar if the tracks agree. The final <code>|</code>
+is optional.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Voice attribute</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inst</code></td>
+<td><code>piano</code></td>
+<td>Instrument name, alias or GM number 0–127</td>
+</tr>
+<tr>
+<td><code>oct</code></td>
+<td><code>0</code></td>
+<td>Integer octave shift added to note suffixes</td>
+</tr>
+<tr>
+<td><code>vol</code></td>
+<td><code>90</code></td>
+<td>Default velocity 0–127</td>
+</tr>
+<tr>
+<td><code>pan</code></td>
+<td><code>0</code></td>
+<td>MIDI pan from <code>-100</code> (left) through <code>0</code>
+(center) to <code>+100</code> (right)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>melodic</code></td>
+<td><code>melodic</code>, <code>pedal</code> or <code>perc</code></td>
+</tr>
+<tr>
+<td><code>bind</code></td>
+<td>None</td>
+<td>Pedal only, e.g. <code>bind=right,left</code></td>
+</tr>
+<tr>
+<td><code>cc</code></td>
+<td><code>64</code></td>
+<td>Pedal controller: sustain <code>64</code>, sostenuto
+<code>66</code>, soft <code>67</code></td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>None</td>
+<td>Percussion only, e.g. <code>map={1:kick, 2:snare}</code> with unique
+digits 1–9</td>
+</tr>
+</tbody>
+</table>
+<p>On a pedal track, <code>^</code> means <code>^127</code> and
+<code>_</code> means <code>^0</code>. Both <code>-</code> and a plain
+<code>0</code> leave the current depth unchanged. <code>(^48 _)</code>
+sets depth 48 and then releases the pedal within one beat. MIDI export
+preserves all CC64 values. Interactive playback treats 0–63 as up and
+64–127 as down.</p>
+<h3 id="pedal-changes-delays-and-ramps">Pedal changes, delays and
+ramps</h3>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^+40</code></td>
+<td>Press fully 40 ms after the slot starts</td>
+</tr>
+<tr>
+<td><code>^96+40</code></td>
+<td>Wait 40 ms, then press to depth 96</td>
+</tr>
+<tr>
+<td><code>_^</code></td>
+<td>Release now and press fully after 40 ms</td>
+</tr>
+<tr>
+<td><code>_^96+60</code></td>
+<td>Release now and press to depth 96 after 60 ms</td>
+</tr>
+<tr>
+<td><code>^0~127 -</code></td>
+<td>Press gradually over two beats</td>
+</tr>
+<tr>
+<td><code>^127~0</code></td>
+<td>Release gradually over one beat</td>
+</tr>
+</tbody>
+</table>
+<p>Delays are positive integer milliseconds shorter than the current
+slot. Ramps span their slot and consecutive holds, even across bars. Use
+sostenuto to keep the bass <code>1.</code> ringing under a softer
+melody:</p>
+<pre class="snum"><code>@voice p: inst=piano
+@voice middle: type=pedal, cc=66, bind=p
+@voice soft: type=pedal, cc=67, bind=p
+
+p:      1.    3 5 0 |
+middle: (0 ^) - - _ |
+soft:   0     ^ - _ |</code></pre>
+<p>Sostenuto catches only keys already held when pressed, not subsequent
+notes. Interactive playback approximates the soft pedal with 75% attack
+velocity. MIDI export retains the original velocities and sends
+controller messages; the sound depends on your instrument.</p>
+<h3 id="local-polyphony-and-repeats">Local polyphony and repeats</h3>
+<pre class="snum"><code>@meter: 2/4
+rh: 5 6 |: 1&#39; - // 3 4 | (5 6) 7 :|*3 1&#39; - |
+lh: 0 0 |: 1. -        | 5. -    :|*3 1. - |</code></pre>
+<p><code>//</code> plays equal-length lines simultaneously within one
+measure. Here the right hand holds <code>1'</code> for two beats while
+playing <code>3 4</code>. For independent lines spanning several
+measures, use derived voices as above.</p>
+<p>The section between <code>|:</code> and <code>:|</code> plays twice
+by default. <code>:|*3</code> means three plays in total, not three
+more. The example plays eight measures. Counts must be positive
+integers. Repeats can nest and span systems. Use matching boundaries and
+counts on all tracks in each system.</p>
+<p>See the <a href="README.html">SNum notation reference</a> for more
+examples.</p>
+<h2 id="import-musicxml">Import MusicXML</h2>
+<p>Export a <strong>score-partwise</strong> MusicXML file from your
+notation editor. The CLI selects the conversion by filename extension,
+ignoring case:</p>
+<div class="sourceCode" id="cb41"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> score.musicxml score.snum</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">-i</span> score.mxl <span class="at">-o</span> score.snum</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> score.xml score.mid</span></code></pre></div>
+<p>Choose <code>.snum</code> to edit the result, or <code>.mid</code> /
+<code>.midi</code> for direct export through the same conversion.
+<code>--transpose</code> applies only to MIDI output. Use a new output
+path to avoid overwriting an edited score.</p>
+<p>Each part becomes a voice (<code>p1</code>, <code>p2</code>, …) with
+its GM program, defaulting to piano. Staves and overlapping lines use
+derived voices such as <code>p1.1</code>. Pitches are absolute. The
+importer follows pickups, chords, ties, tuplets and ordinary repeats; it
+expands simple first and second endings. It also converts common
+dynamics, tempo, sustain pedal, grace notes and ornaments. Ornament
+timing and articulations are interpretations, not page layout or a
+recording.</p>
+<p>Check warnings on stderr. The header uses the initial key and meter;
+later bars retain their durations. Tempo and dynamic changes between
+beats move to the next available whole beat or are omitted at the end.
+Shape hairpins manually. Lyrics, fingering and layout are not copied.
+Export transposing parts at concert pitch and expand complex endings
+first. Unpitched percussion, microtones and <code>score-timewise</code>
+are not supported.</p>
+<h2 id="export-midi">Export MIDI</h2>
+<p>Type <code>quit</code> to return to the <strong>system
+terminal</strong>. If the executable and your saved score are in the
+same folder, run:</p>
+<div class="sourceCode" id="cb42"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> music.snum music.mid</span></code></pre></div>
+<p>The first path is the input score and the second is the output MIDI
+file. Use different filenames. You can also specify the paths explicitly
+with <code>--input</code> and <code>--output</code>:</p>
+<div class="sourceCode" id="cb43"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">--input</span> music.snum <span class="at">--output</span> music.midi</span></code></pre></div>
+<p>Use <code>-i</code> and <code>-o</code> as shortcuts. Double-quote
+paths containing spaces:</p>
+<div class="sourceCode" id="cb44"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">-i</span> <span class="st">&quot;right hand.snum&quot;</span> <span class="at">-o</span> <span class="st">&quot;right hand.mid&quot;</span></span></code></pre></div>
+<p>A <code>.mid</code> file contains notes, timing and performance
+controls, not recorded audio. Open it with a MIDI player or music
+production software. The sound depends on the instrument or synthesizer
+playing it.</p>
+<h3 id="transpose-a-piece">Transpose a piece</h3>
+<div class="sourceCode" id="cb45"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">--transpose</span><span class="op">=</span>+2 music.snum music-up.mid</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./SimpleNumericMusicalNotion-exe</span> <span class="at">--transpose</span><span class="op">=</span>-3 music.snum music-down.mid</span></code></pre></div>
+<p>The first command raises the melody by two semitones. The second
+lowers it by three. Twelve semitones make an octave. Transposition
+affects only melodic pitches in the exported file. It leaves the
+original score, rhythm, pedals and drums unchanged. The
+<code>@key</code> label describes the key; changing it does not
+transpose notes.</p>
+<h2 id="format-a-score">Format a score</h2>
+<pre class="shell"><code>./SimpleNumericMusicalNotion-exe --format music.snum
+./SimpleNumericMusicalNotion-exe --format --check music.snum
+./SimpleNumericMusicalNotion-exe --format --in-place music.snum</code></pre>
+<p>By default, formatting writes SNum to stdout without changing the
+source. <code>--check</code> exits with an error if formatting is
+needed; <code>--in-place</code> replaces the file only after it has been
+formatted successfully. You can also specify the source with
+<code>--input</code>, or omit the path to read stdin when not using
+<code>--in-place</code>.</p>
+<h2 id="command-reference">Command reference</h2>
+<p>Press <code>Tab</code> at an empty <code>snum&gt;</code> prompt to
+list commands, or type the first few letters and press <code>Tab</code>
+to complete a matching command. <code>list</code> also completes
+<code>drum</code> and <code>instruments</code>; <code>load</code> and
+<code>save</code> complete file paths.</p>
+<p>After <code>instrument</code>, type a prefix and press
+<code>Tab</code> to complete an English or Chinese instrument name,
+alias, or GM program number. Suggestions are sorted by GM program number
+and show the number, English name, then Chinese name. Try
+<code>instrument 4</code>, <code>instrument violi</code>, or
+<code>instrument 小提</code>.</p>
+<h3 id="in-the-player-at-snum">In the player at
+<code>snum&gt;</code></h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>help</code></td>
+<td>Show available commands</td>
+</tr>
+<tr>
+<td><code>1 2 3</code> or <code>play "1 2 3"</code></td>
+<td>Play a snippet</td>
+</tr>
+<tr>
+<td><code>play "@tempo: 80\nrh: 1 2\nlh: 1. -"</code></td>
+<td>Use <code>\n</code> to enter multiple lines in one command</td>
+</tr>
+<tr>
+<td><code>meter</code> / <code>meter 3/8</code></td>
+<td>Show or set the default time signature</td>
+</tr>
+<tr>
+<td><code>tempo</code> / <code>tempo 90</code></td>
+<td>Show or set the default quarter notes per minute</td>
+</tr>
+<tr>
+<td><code>device</code> / <code>device 0</code> /
+<code>device default</code></td>
+<td>List MIDI devices, select output ID 0, or restore the default
+output</td>
+</tr>
+<tr>
+<td><code>list instruments</code> / <code>list drum</code></td>
+<td>List English instrument names or drum mappings</td>
+</tr>
+<tr>
+<td><code>instrument</code> / <code>instrument 40</code></td>
+<td>Check or select an instrument</td>
+</tr>
+<tr>
+<td><code>instrument drum</code> / <code>instrument default</code></td>
+<td>Select drums or restore the original instruments</td>
+</tr>
+<tr>
+<td><code>let rh = 1 2</code></td>
+<td>Define or replace a part</td>
+</tr>
+<tr>
+<td><code>play rh</code> / <code>play [lh, rh, ped]</code></td>
+<td>Play one part or several together</td>
+</tr>
+<tr>
+<td><code>save music.snum [lh, rh, ped]</code></td>
+<td>Save selected parts as text</td>
+</tr>
+<tr>
+<td><code>load music.snum</code> / <code>reload</code></td>
+<td>Load a file or read it again</td>
+</tr>
+<tr>
+<td><code>play</code></td>
+<td>Play the currently loaded score</td>
+</tr>
+<tr>
+<td><code>playFrom N</code></td>
+<td>Play the loaded score from written measure N</td>
+</tr>
+<tr>
+<td><code>↑</code> / <code>↓</code></td>
+<td>Browse previous commands</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>Stop playback without leaving the player</td>
+</tr>
+<tr>
+<td><code>quit</code> / <code>Ctrl+D</code></td>
+<td>Exit</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-the-system-terminal">In the system terminal</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No arguments, <code>-r</code> or <code>--repl</code></td>
+<td>Start the interactive player</td>
+</tr>
+<tr>
+<td><code>-l</code>, <code>--list-instruments</code></td>
+<td>List GM numbers, English and Chinese names, and aliases</td>
+</tr>
+<tr>
+<td><code>-i</code>, <code>--input</code></td>
+<td>Specify the input score</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td>Specify the MIDI output file or <code>.snum</code> for MusicXML
+import</td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>--transpose</code></td>
+<td>Transpose by semitones during export</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td>Format SNum instead of exporting MIDI</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>With <code>--format</code>, fail if the score needs formatting</td>
+</tr>
+<tr>
+<td><code>--in-place</code></td>
+<td>With <code>--format</code>, replace the input file</td>
+</tr>
+<tr>
+<td><code>--help</code>, <code>--version</code></td>
+<td>Show help or the version number</td>
+</tr>
+</tbody>
+</table>
+<p>Starting the player, listing instruments and exporting MIDI are
+separate operations. Run them as separate commands.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="does-30-scale-with-tempo">Does <code>@+30</code> scale with
+tempo?</h3>
+<p>No. <code>@+30</code> always delays the note by 30 ms. At faster
+tempos, that delay takes up more of the beat.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Tempo</th>
+<th style="text-align: right;">Beat length</th>
+<th style="text-align: right;"><code>@+30</code> as a share of one
+beat</th>
+<th style="text-align: right;">Actual delay with <code>@+6%</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">60 BPM</td>
+<td style="text-align: right;">1000 ms</td>
+<td style="text-align: right;">3%</td>
+<td style="text-align: right;"><code>@+60</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">120 BPM</td>
+<td style="text-align: right;">500 ms</td>
+<td style="text-align: right;">6%</td>
+<td style="text-align: right;"><code>@+30</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">180 BPM</td>
+<td style="text-align: right;">About 333 ms</td>
+<td style="text-align: right;">9%</td>
+<td style="text-align: right;"><code>@+20</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>@+30</code> to keep the hands 30 ms apart or
+<code>@+6%</code> to scale the delay with tempo. At a steady tempo,
+<code>2@+50%</code> and <code>(0 2)</code> both start halfway through
+the beat, but the former sounds for a full beat and the latter for only
+half a beat.</p>
+<p><strong>How many <code>&lt;</code> marks can I use?</strong> There is
+no syntax limit. MIDI export rounds the attack and release separately to
+whole ticks. At the start of a 4/4 score,
+<code>1&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> (11 marks)
+rounds to zero ticks and triggers
+<code>note duration is below MIDI resolution</code>. Remove a
+<code>&lt;</code> or lengthen the note. Slowing the tempo does not add
+ticks. See <a href="#dotted-and-shortened-notes">Dotted and shortened
+notes</a>.</p>
+<p><strong>Does <code>%105</code> delay the next note?</strong> No. It
+extends the current note by 5%. For a 500 ms note followed by a
+different pitch, that gives 25 ms of overlap. An explicit <code>%</code>
+overrides automatic legato for that note. See <a
+href="#legato">Legato</a>.</p>
+<p><strong>What does <code>{1/2:2}3</code> mean?</strong> The fraction
+before <code>:</code> reserves half the current slot for the whole grace
+group. Here <code>2</code> takes the first half and the principal
+<code>3</code> takes the rest. In <code>1 {1/2:2}&gt;3</code>, the grace
+note borrows from <code>1</code> instead, so <code>3</code> starts on
+the beat.</p>
+<p><strong>Can grace notes have different lengths?</strong> Yes, if you
+mean sounding length: <code>{1/2:1%50 2}3</code> releases <code>1</code>
+early without moving <code>2</code>. To change the spacing between
+attacks, use <code>((1 2 -) 3)</code>. The first two notes take ⅙ and ⅓
+beat, respectively, leaving half a beat for <code>3</code>. See <a
+href="#ornaments">Ornaments</a>.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong><code>No MIDI output device</code> or no sound.</strong>
+Speakers alone are not a MIDI sound source. Connect a keyboard that
+produces sound or start a software synthesizer that accepts MIDI input.
+Check that its sound bank is loaded and the volume is up, then restart
+the player. Enter <code>device</code> in the REPL, find the device ID
+under <strong>Output devices</strong>, then enter <code>device 0</code>
+if its ID is <code>0</code>. The selection applies to all REPL playback
+in the current session and does not affect MIDI export. Use
+<code>device default</code> to restore the default output.</p>
+<p>On macOS, if you have a version of FluidSynth that supports DLS and
+the system sound bank is at the path below, run this in a separate
+terminal:</p>
+<div class="sourceCode" id="cb47"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fluidsynth</span> <span class="at">-a</span> coreaudio <span class="at">-m</span> coremidi /System/Library/Components/CoreAudio.component/Contents/Resources/gs_instruments.dls</span></code></pre></div>
+<p>Leave that terminal running and start the player again. If the system
+sound bank does not load, replace the last path with the path to a GM
+<code>.sf2</code> sound bank.</p>
+<p>For example, download <a
+href="https://github.com/mrbumpy409/GeneralUser-GS/blob/main/GeneralUser-GS.sf2"><code>GeneralUser-GS.sf2</code></a>
+from the <a
+href="https://github.com/mrbumpy409/GeneralUser-GS">GeneralUser GS
+repository</a> using GitHub's <strong>Download raw file</strong> button.
+Then start FluidSynth on macOS with the path to your downloaded
+file:</p>
+<div class="sourceCode" id="cb48"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fluidsynth</span> <span class="at">-a</span> coreaudio <span class="at">-m</span> coremidi <span class="st">&quot;</span><span class="va">$HOME</span><span class="st">/Downloads/GeneralUser-GS.sf2&quot;</span></span></code></pre></div>
+<p><strong><code>No score loaded</code>.</strong> <code>play</code>
+alone plays a loaded file. If you just saved your work, type
+<code>load music.snum</code> first. To hear parts from the current
+session, use <code>play rh</code> or
+<code>play [lh, rh, ped]</code>.</p>
+<p><strong><code>Undefined part</code>.</strong> Check spelling and
+capitalization. In a new session, define the part with <code>let</code>
+or use <code>load</code> to open a previously saved score.</p>
+<p><strong><code>Beat count mismatch</code>.</strong> Compare the parts
+in the measure named in the error. <code>(2 3)</code> takes one beat,
+while <code>2 3</code> takes two. To add a missing beat, use
+<code>0</code> for a rest or <code>-</code> to sustain the preceding
+note.</p>
+<p><strong>File not found.</strong> Check the working folder, filename
+and extension. Make sure your editor did not save
+<code>music.snum</code> as <code>music.snum.txt</code>. Put paths
+containing spaces in straight double quotes.</p>
+<h2 id="128-gm-instruments">128 GM instruments</h2>
+<p>Program numbers start at <strong>0</strong>. For example,
+<code>instrument 40</code>, <code>instrument Violin</code> and
+<code>instrument 小提琴</code> all select the violin. In a score file,
+write <code>@voice v: inst=40</code>.</p>
+<h3 id="07--piano">0–7 · Piano</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td><code>AcousticGrandPiano</code></td>
+<td>三角钢琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>BrightAcousticPiano</code></td>
+<td>明亮钢琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>ElectricGrandPiano</code></td>
+<td>电三角钢琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>HonkyTonkPiano</code></td>
+<td>酒吧钢琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>RhodesPiano</code></td>
+<td>电钢琴1</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>ChorusedPiano</code></td>
+<td>电钢琴2</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>Harpsichord</code></td>
+<td>羽管键琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>Clavinet</code></td>
+<td>击弦古钢琴</td>
+</tr>
+</tbody>
+</table>
+<h3 id="815--chromatic-percussion">8–15 · Chromatic percussion</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>Celesta</code></td>
+<td>钢片琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>Glockenspiel</code></td>
+<td>钟琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>MusicBox</code></td>
+<td>八音盒</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>Vibraphone</code></td>
+<td>颤音琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>Marimba</code></td>
+<td>马林巴</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>Xylophone</code></td>
+<td>木琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>TubularBells</code></td>
+<td>管钟</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>Dulcimer</code></td>
+<td>扬琴</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1623--organ-and-accordion">16–23 · Organ and accordion</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">16</td>
+<td><code>HammondOrgan</code></td>
+<td>哈蒙德风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><code>PercussiveOrgan</code></td>
+<td>打击风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><code>RockOrgan</code></td>
+<td>摇滚风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><code>ChurchOrgan</code></td>
+<td>教堂管风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><code>ReedOrgan</code></td>
+<td>簧风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><code>Accordion</code></td>
+<td>手风琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><code>Harmonica</code></td>
+<td>口琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td><code>TangoAccordion</code></td>
+<td>探戈手风琴</td>
+</tr>
+</tbody>
+</table>
+<h3 id="2431--guitar">24–31 · Guitar</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">24</td>
+<td><code>AcousticGuitarNylon</code></td>
+<td>尼龙弦吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><code>AcousticGuitarSteel</code></td>
+<td>钢弦吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><code>ElectricGuitarJazz</code></td>
+<td>爵士电吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><code>ElectricGuitarClean</code></td>
+<td>清音电吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td><code>ElectricGuitarMuted</code></td>
+<td>闷音电吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><code>OverdrivenGuitar</code></td>
+<td>过载吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><code>DistortionGuitar</code></td>
+<td>失真吉他</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><code>GuitarHarmonics</code></td>
+<td>吉他泛音</td>
+</tr>
+</tbody>
+</table>
+<h3 id="3239--bass">32–39 · Bass</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">32</td>
+<td><code>AcousticBass</code></td>
+<td>原声贝斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td><code>ElectricBassFingered</code></td>
+<td>指弹电贝斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td><code>ElectricBassPicked</code></td>
+<td>拨片电贝斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><code>FretlessBass</code></td>
+<td>无品贝斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td><code>SlapBass1</code></td>
+<td>击弦贝斯1</td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td><code>SlapBass2</code></td>
+<td>击弦贝斯2</td>
+</tr>
+<tr>
+<td style="text-align: right;">38</td>
+<td><code>SynthBass1</code></td>
+<td>合成贝斯1</td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td><code>SynthBass2</code></td>
+<td>合成贝斯2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4047--strings-and-timpani">40–47 · Strings and timpani</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">40</td>
+<td><code>Violin</code></td>
+<td>小提琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td><code>Viola</code></td>
+<td>中提琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td><code>Cello</code></td>
+<td>大提琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td><code>Contrabass</code></td>
+<td>低音提琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td><code>TremoloStrings</code></td>
+<td>弦乐颤音</td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td><code>PizzicatoStrings</code></td>
+<td>弦乐拨奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">46</td>
+<td><code>OrchestralHarp</code></td>
+<td>竖琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td><code>Timpani</code></td>
+<td>定音鼓</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4855--ensemble-and-voices">48–55 · Ensemble and voices</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">48</td>
+<td><code>StringEnsemble1</code></td>
+<td>弦乐合奏1</td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td><code>StringEnsemble2</code></td>
+<td>弦乐合奏2</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td><code>SynthStrings1</code></td>
+<td>合成弦乐1</td>
+</tr>
+<tr>
+<td style="text-align: right;">51</td>
+<td><code>SynthStrings2</code></td>
+<td>合成弦乐2</td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td><code>ChoirAahs</code></td>
+<td>合唱啊声</td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td><code>VoiceOohs</code></td>
+<td>人声哦声</td>
+</tr>
+<tr>
+<td style="text-align: right;">54</td>
+<td><code>SynthVoice</code></td>
+<td>合成人声</td>
+</tr>
+<tr>
+<td style="text-align: right;">55</td>
+<td><code>OrchestraHit</code></td>
+<td>管弦乐重击</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5663--brass">56–63 · Brass</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">56</td>
+<td><code>Trumpet</code></td>
+<td>小号</td>
+</tr>
+<tr>
+<td style="text-align: right;">57</td>
+<td><code>Trombone</code></td>
+<td>长号</td>
+</tr>
+<tr>
+<td style="text-align: right;">58</td>
+<td><code>Tuba</code></td>
+<td>大号</td>
+</tr>
+<tr>
+<td style="text-align: right;">59</td>
+<td><code>MutedTrumpet</code></td>
+<td>弱音小号</td>
+</tr>
+<tr>
+<td style="text-align: right;">60</td>
+<td><code>FrenchHorn</code></td>
+<td>圆号</td>
+</tr>
+<tr>
+<td style="text-align: right;">61</td>
+<td><code>BrassSection</code></td>
+<td>铜管合奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">62</td>
+<td><code>SynthBrass1</code></td>
+<td>合成铜管1</td>
+</tr>
+<tr>
+<td style="text-align: right;">63</td>
+<td><code>SynthBrass2</code></td>
+<td>合成铜管2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6471--reeds">64–71 · Reeds</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">64</td>
+<td><code>SopranoSax</code></td>
+<td>高音萨克斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">65</td>
+<td><code>AltoSax</code></td>
+<td>中音萨克斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td><code>TenorSax</code></td>
+<td>次中音萨克斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">67</td>
+<td><code>BaritoneSax</code></td>
+<td>上低音萨克斯</td>
+</tr>
+<tr>
+<td style="text-align: right;">68</td>
+<td><code>Oboe</code></td>
+<td>双簧管</td>
+</tr>
+<tr>
+<td style="text-align: right;">69</td>
+<td><code>EnglishHorn</code></td>
+<td>英国管</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td><code>Bassoon</code></td>
+<td>巴松管</td>
+</tr>
+<tr>
+<td style="text-align: right;">71</td>
+<td><code>Clarinet</code></td>
+<td>单簧管</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7279--pipes">72–79 · Pipes</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">72</td>
+<td><code>Piccolo</code></td>
+<td>短笛</td>
+</tr>
+<tr>
+<td style="text-align: right;">73</td>
+<td><code>Flute</code></td>
+<td>长笛</td>
+</tr>
+<tr>
+<td style="text-align: right;">74</td>
+<td><code>Recorder</code></td>
+<td>竖笛</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td><code>PanFlute</code></td>
+<td>排箫</td>
+</tr>
+<tr>
+<td style="text-align: right;">76</td>
+<td><code>BlownBottle</code></td>
+<td>吹瓶声</td>
+</tr>
+<tr>
+<td style="text-align: right;">77</td>
+<td><code>Shakuhachi</code></td>
+<td>尺八</td>
+</tr>
+<tr>
+<td style="text-align: right;">78</td>
+<td><code>Whistle</code></td>
+<td>口哨</td>
+</tr>
+<tr>
+<td style="text-align: right;">79</td>
+<td><code>Ocarina</code></td>
+<td>陶笛</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8087--synth-leads">80–87 · Synth leads</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">80</td>
+<td><code>Lead1Square</code></td>
+<td>方波主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">81</td>
+<td><code>Lead2Sawtooth</code></td>
+<td>锯齿波主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">82</td>
+<td><code>Lead3Calliope</code></td>
+<td>汽笛主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">83</td>
+<td><code>Lead4Chiff</code></td>
+<td>吹管主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">84</td>
+<td><code>Lead5Charang</code></td>
+<td>查朗主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">85</td>
+<td><code>Lead6Voice</code></td>
+<td>人声主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">86</td>
+<td><code>Lead7Fifths</code></td>
+<td>五度主奏</td>
+</tr>
+<tr>
+<td style="text-align: right;">87</td>
+<td><code>Lead8BassLead</code></td>
+<td>贝斯主奏</td>
+</tr>
+</tbody>
+</table>
+<h3 id="8895--synth-pads">88–95 · Synth pads</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">88</td>
+<td><code>Pad1NewAge</code></td>
+<td>新时代音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">89</td>
+<td><code>Pad2Warm</code></td>
+<td>暖音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td><code>Pad3Polysynth</code></td>
+<td>复音合成音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">91</td>
+<td><code>Pad4Choir</code></td>
+<td>合唱音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">92</td>
+<td><code>Pad5Bowed</code></td>
+<td>弓弦音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">93</td>
+<td><code>Pad6Metallic</code></td>
+<td>金属音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">94</td>
+<td><code>Pad7Halo</code></td>
+<td>光环音垫</td>
+</tr>
+<tr>
+<td style="text-align: right;">95</td>
+<td><code>Pad8Sweep</code></td>
+<td>扫弦音垫</td>
+</tr>
+</tbody>
+</table>
+<h3 id="96103--synth-effects">96–103 · Synth effects</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">96</td>
+<td><code>FX1Rain</code></td>
+<td>雨声</td>
+</tr>
+<tr>
+<td style="text-align: right;">97</td>
+<td><code>FX2Soundtrack</code></td>
+<td>电影音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">98</td>
+<td><code>FX3Crystal</code></td>
+<td>水晶音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">99</td>
+<td><code>FX4Atmosphere</code></td>
+<td>氛围音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td><code>FX5Brightness</code></td>
+<td>明亮音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td><code>FX6Goblins</code></td>
+<td>妖精音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td><code>FX7Echoes</code></td>
+<td>回声音效</td>
+</tr>
+<tr>
+<td style="text-align: right;">103</td>
+<td><code>FX8SciFi</code></td>
+<td>科幻音效</td>
+</tr>
+</tbody>
+</table>
+<h3 id="104111--world-instruments">104–111 · World instruments</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">104</td>
+<td><code>Sitar</code></td>
+<td>西塔琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">105</td>
+<td><code>Banjo</code></td>
+<td>班卓琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">106</td>
+<td><code>Shamisen</code></td>
+<td>三味线</td>
+</tr>
+<tr>
+<td style="text-align: right;">107</td>
+<td><code>Koto</code></td>
+<td>日本筝</td>
+</tr>
+<tr>
+<td style="text-align: right;">108</td>
+<td><code>Kalimba</code></td>
+<td>卡林巴琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">109</td>
+<td><code>Bagpipe</code></td>
+<td>风笛</td>
+</tr>
+<tr>
+<td style="text-align: right;">110</td>
+<td><code>Fiddle</code></td>
+<td>民间小提琴</td>
+</tr>
+<tr>
+<td style="text-align: right;">111</td>
+<td><code>Shanai</code></td>
+<td>印度唢呐</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112119--percussive-programs">112–119 · Percussive programs</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">112</td>
+<td><code>TinkleBell</code></td>
+<td>叮当铃</td>
+</tr>
+<tr>
+<td style="text-align: right;">113</td>
+<td><code>Agogo</code></td>
+<td>阿戈戈鼓</td>
+</tr>
+<tr>
+<td style="text-align: right;">114</td>
+<td><code>SteelDrums</code></td>
+<td>钢鼓</td>
+</tr>
+<tr>
+<td style="text-align: right;">115</td>
+<td><code>Woodblock</code></td>
+<td>木鱼</td>
+</tr>
+<tr>
+<td style="text-align: right;">116</td>
+<td><code>TaikoDrum</code></td>
+<td>太鼓</td>
+</tr>
+<tr>
+<td style="text-align: right;">117</td>
+<td><code>MelodicDrum</code></td>
+<td>旋律鼓</td>
+</tr>
+<tr>
+<td style="text-align: right;">118</td>
+<td><code>SynthDrum</code></td>
+<td>合成鼓</td>
+</tr>
+<tr>
+<td style="text-align: right;">119</td>
+<td><code>ReverseCymbal</code></td>
+<td>反向镲</td>
+</tr>
+</tbody>
+</table>
+<h3 id="120127--sound-effects">120–127 · Sound effects</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">GM</th>
+<th>English name</th>
+<th>Chinese name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">120</td>
+<td><code>GuitarFretNoise</code></td>
+<td>吉他品噪声</td>
+</tr>
+<tr>
+<td style="text-align: right;">121</td>
+<td><code>BreathNoise</code></td>
+<td>呼吸声</td>
+</tr>
+<tr>
+<td style="text-align: right;">122</td>
+<td><code>Seashore</code></td>
+<td>海浪声</td>
+</tr>
+<tr>
+<td style="text-align: right;">123</td>
+<td><code>BirdTweet</code></td>
+<td>鸟鸣</td>
+</tr>
+<tr>
+<td style="text-align: right;">124</td>
+<td><code>TelephoneRing</code></td>
+<td>电话铃声</td>
+</tr>
+<tr>
+<td style="text-align: right;">125</td>
+<td><code>Helicopter</code></td>
+<td>直升机</td>
+</tr>
+<tr>
+<td style="text-align: right;">126</td>
+<td><code>Applause</code></td>
+<td>掌声</td>
+</tr>
+<tr>
+<td style="text-align: right;">127</td>
+<td><code>Gunshot</code></td>
+<td>枪声</td>
+</tr>
+</tbody>
+</table>
+<h2 id="47-percussion-sounds">47 percussion sounds</h2>
+<p>Enter <code>instrument drum</code>, then play the notation in the
+first column. <code>0</code> is a rest, not a drum. In a
+<code>.snum</code> file, use the names in the third column to define a
+kit, for example
+<code>@voice kit: type=perc, map={1:kick, 2:snare, 3:hihat}</code>.</p>
+<p>The last column gives the <strong>MIDI note number</strong> on
+channel 10, not the program number for <code>instrument</code>. For
+example, pad <code>2</code> plays the snare on MIDI note 38, whereas
+<code>instrument 38</code> selects a synth bass.</p>
+<table>
+<thead>
+<tr>
+<th>Pad</th>
+<th>Sound</th>
+<th><code>map</code> name</th>
+<th style="text-align: right;">MIDI note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1...</code></td>
+<td>Side stick</td>
+<td><code>side_stick</code></td>
+<td style="text-align: right;">37</td>
+</tr>
+<tr>
+<td><code>2...</code></td>
+<td>Hand clap</td>
+<td><code>clap</code></td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td><code>3...</code></td>
+<td>Claves</td>
+<td><code>claves</code></td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td><code>4...</code></td>
+<td>High wood block</td>
+<td><code>hi_wood_block</code></td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td><code>5...</code></td>
+<td>Low wood block</td>
+<td><code>low_wood_block</code></td>
+<td style="text-align: right;">77</td>
+</tr>
+<tr>
+<td><code>6...</code></td>
+<td>Mute cuica</td>
+<td><code>mute_cuica</code></td>
+<td style="text-align: right;">78</td>
+</tr>
+<tr>
+<td><code>7...</code></td>
+<td>Open cuica</td>
+<td><code>open_cuica</code></td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td><code>1..</code></td>
+<td>High bongo</td>
+<td><code>hi_bongo</code></td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td><code>2..</code></td>
+<td>Low bongo</td>
+<td><code>low_bongo</code></td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr>
+<td><code>3..</code></td>
+<td>Mute high conga</td>
+<td><code>mute_hi_conga</code></td>
+<td style="text-align: right;">62</td>
+</tr>
+<tr>
+<td><code>4..</code></td>
+<td>Open high conga</td>
+<td><code>open_hi_conga</code></td>
+<td style="text-align: right;">63</td>
+</tr>
+<tr>
+<td><code>5..</code></td>
+<td>Low conga</td>
+<td><code>low_conga</code></td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr>
+<td><code>6..</code></td>
+<td>High timbale</td>
+<td><code>high_timbale</code></td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr>
+<td><code>7..</code></td>
+<td>Low timbale</td>
+<td><code>low_timbale</code></td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td><code>1.</code></td>
+<td>Acoustic bass drum</td>
+<td><code>acoustic_bass_drum</code></td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td><code>2.</code></td>
+<td>Low floor tom</td>
+<td><code>low_floor_tom</code></td>
+<td style="text-align: right;">41</td>
+</tr>
+<tr>
+<td><code>3.</code></td>
+<td>High floor tom</td>
+<td><code>high_floor_tom</code></td>
+<td style="text-align: right;">43</td>
+</tr>
+<tr>
+<td><code>4.</code></td>
+<td>Low-mid tom</td>
+<td><code>low_mid_tom</code></td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td><code>5.</code></td>
+<td>High-mid tom</td>
+<td><code>hi_mid_tom</code></td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td><code>6.</code></td>
+<td>High tom</td>
+<td><code>high_tom</code></td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td><code>7.</code></td>
+<td>Electric snare</td>
+<td><code>electric_snare</code></td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Kick drum</td>
+<td><code>kick</code></td>
+<td style="text-align: right;">36</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>Acoustic snare</td>
+<td><code>snare</code></td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Closed hi-hat</td>
+<td><code>hihat</code></td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>Crash cymbal 1</td>
+<td><code>crash</code></td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr>
+<td><code>5</code></td>
+<td>Ride cymbal 1</td>
+<td><code>ride</code></td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td><code>6</code></td>
+<td>Open hi-hat</td>
+<td><code>open_hihat</code></td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td><code>7</code></td>
+<td>Low tom</td>
+<td><code>low_tom</code></td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td><code>1'</code></td>
+<td>Pedal hi-hat</td>
+<td><code>pedal_hihat</code></td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td><code>2'</code></td>
+<td>Chinese cymbal</td>
+<td><code>chinese_cymbal</code></td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr>
+<td><code>3'</code></td>
+<td>Ride bell</td>
+<td><code>ride_bell</code></td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td><code>4'</code></td>
+<td>Splash cymbal</td>
+<td><code>splash_cymbal</code></td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td><code>5'</code></td>
+<td>Crash cymbal 2</td>
+<td><code>crash_cymbal_2</code></td>
+<td style="text-align: right;">57</td>
+</tr>
+<tr>
+<td><code>6'</code></td>
+<td>Ride cymbal 2</td>
+<td><code>ride_cymbal_2</code></td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td><code>7'</code></td>
+<td>Tambourine</td>
+<td><code>tambourine</code></td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td><code>1''</code></td>
+<td>Cowbell</td>
+<td><code>cowbell</code></td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr>
+<td><code>2''</code></td>
+<td>High agogo</td>
+<td><code>high_agogo</code></td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td><code>3''</code></td>
+<td>Low agogo</td>
+<td><code>low_agogo</code></td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td><code>4''</code></td>
+<td>Cabasa</td>
+<td><code>cabasa</code></td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td><code>5''</code></td>
+<td>Maracas</td>
+<td><code>maracas</code></td>
+<td style="text-align: right;">70</td>
+</tr>
+<tr>
+<td><code>6''</code></td>
+<td>Mute triangle</td>
+<td><code>mute_triangle</code></td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td><code>7''</code></td>
+<td>Open triangle</td>
+<td><code>open_triangle</code></td>
+<td style="text-align: right;">81</td>
+</tr>
+<tr>
+<td><code>1'''</code></td>
+<td>Short whistle</td>
+<td><code>short_whistle</code></td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr>
+<td><code>2'''</code></td>
+<td>Long whistle</td>
+<td><code>long_whistle</code></td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td><code>3'''</code></td>
+<td>Short guiro</td>
+<td><code>short_guiro</code></td>
+<td style="text-align: right;">73</td>
+</tr>
+<tr>
+<td><code>4'''</code></td>
+<td>Long guiro</td>
+<td><code>long_guiro</code></td>
+<td style="text-align: right;">74</td>
+</tr>
+<tr>
+<td><code>5'''</code></td>
+<td>Vibraslap</td>
+<td><code>vibraslap</code></td>
+<td style="text-align: right;">58</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
